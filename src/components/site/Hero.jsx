@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Photo from "@/components/site/Photo";
 import { photos } from "@/data/photos";
+import { services } from "@/data/services";
 import { site } from "@/data/site";
 
 export default function Hero() {
@@ -16,7 +17,6 @@ export default function Hero() {
         <Photo
           photo={photos.wedding}
           eager
-          sizes="(min-width: 1024px) 62vw, 100vw"
           className="w-full h-full object-cover"
           data-testid="hero-image"
         />
@@ -27,14 +27,16 @@ export default function Hero() {
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 md:px-12 pt-[42svh] pb-28 lg:pt-32 lg:pb-20">
         <div className="max-w-2xl">
-          <h1 data-testid="hero-title">
-            <span className="overline block gf-rise" data-testid="hero-overline">
-              Wedding photographer in {site.address.city}, {site.address.district}
-            </span>
-            <span className="block font-display font-light text-5xl md:text-7xl xl:text-8xl leading-[0.98] tracking-tight mt-5 gf-rise [animation-delay:120ms]">
-              Love stories, told in{" "}
-              <em className="italic text-[var(--gf-accent)]">light</em> and frame.
-            </span>
+          <p className="overline gf-rise" data-testid="hero-overline">
+            Love stories, told in light and frame
+          </p>
+          <h1
+            data-testid="hero-title"
+            className="font-display font-light text-[2.75rem] md:text-6xl xl:text-7xl leading-[1.02] tracking-tight mt-5 gf-rise [animation-delay:120ms]"
+          >
+            Wedding photographer in{" "}
+            <em className="italic text-[var(--gf-accent)]">{site.address.city}</em>,{" "}
+            {site.address.district}
           </h1>
 
           <p
@@ -58,9 +60,10 @@ export default function Hero() {
             className="mt-10 lg:mt-14 flex items-center gap-8 md:gap-12 gf-rise [animation-delay:480ms]"
             data-testid="hero-stats"
           >
-            <Stat value="400+" label="Weddings" />
-            <Stat value="8+ Yrs" label="Experience" />
-            <Stat value="50+" label="Cities" />
+            {/* Only facts anyone can check. Do not add estimated numbers. */}
+            <Stat value={site.founded} label="Shooting since" />
+            <Stat value={services.length} label="Services" />
+            <Stat value="40+" label="Videos on YouTube" />
           </dl>
         </div>
       </div>

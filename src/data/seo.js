@@ -1,9 +1,15 @@
 import { site } from "./site.js";
 import { services } from "./services.js";
 import { faqs } from "./faqs.js";
+import { packages } from "./packages.js";
+import { photos } from "./photos.js";
 
 const businessId = `${site.url}/#business`;
 const ogImage = `${site.url}/og-image.jpg`;
+
+// Images for the sitemap: only files hosted on this site.
+const ownImages = (list) =>
+  list.filter((p) => p.src.startsWith("/")).map((p) => site.url + p.src);
 
 const business = {
   "@type": "LocalBusiness",
@@ -16,6 +22,7 @@ const business = {
   telephone: site.phone,
   email: site.email,
   foundingDate: site.founded,
+  priceRange: `From ${packages[0].price}`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
@@ -45,6 +52,7 @@ export const homeSeo = {
   title: "Gera Films | Wedding Photographer in Ladwa, Kurukshetra",
   description:
     "Wedding, haldi, mehndi, pre-wedding and birthday photography, films, reels and bridal make-up in Ladwa, Kurukshetra. Call or WhatsApp Gera Films.",
+  images: ownImages(Object.values(photos)),
   jsonLd: [
     business,
     { "@type": "WebSite", name: site.name, url: `${site.url}/` },
@@ -63,6 +71,7 @@ export const serviceSeo = (service) => ({
   path: `/service/${service.id}`,
   title: `${service.seoTitle} | ${site.name}`,
   description: service.seoDesc,
+  images: ownImages(service.images),
   jsonLd: [
     {
       "@type": "Service",

@@ -2,24 +2,24 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Photo from "@/components/site/Photo";
 import { photos } from "@/data/photos";
+import { site } from "@/data/site";
 
-const categories = ["All", "Wedding", "Haldi & Mehndi", "Pre-Wedding", "Birthdays", "Drone"];
+const categories = ["All", "Wedding", "Engagement", "Pre-Wedding", "Birthdays"];
 
-// Captions describe the photo. Add a couple's name or place only for our own work.
+// Our own work only. Add a haldi or drone category once we have photos for it.
 const work = [
   { cat: "Wedding", photo: photos.wedding, title: "Two families, one evening" },
   { cat: "Pre-Wedding", photo: photos.rishikesh, title: "By the river, Rishikesh" },
+  { cat: "Engagement", photo: photos.reelEngagement, title: "The engagement look" },
+  { cat: "Birthdays", photo: photos.birthdayParty, title: "First birthday party" },
   { cat: "Wedding", photo: photos.bride, title: "The Ladwa bride" },
-  { cat: "Pre-Wedding", photo: photos.engagement, title: "Just engaged" },
-  { cat: "Haldi & Mehndi", photo: photos.haldiCouple, title: "Haldi laughter" },
+  { cat: "Engagement", photo: photos.familyDance, title: "Ring ceremony dance" },
+  { cat: "Pre-Wedding", photo: photos.boat, title: "Just the two of them" },
+  { cat: "Wedding", photo: photos.reception, title: "Reception evening" },
+  { cat: "Engagement", photo: photos.engagement, title: "Just engaged" },
   { cat: "Pre-Wedding", photo: photos.preWedding, title: "In the hills" },
-  { cat: "Haldi & Mehndi", photo: photos.mehndiBangles, title: "Mehndi and bangles" },
   { cat: "Birthdays", photo: photos.firstBirthday, title: "First year" },
-  { cat: "Drone", photo: photos.aerialRiver, title: "From above" },
-  { cat: "Haldi & Mehndi", photo: photos.haldiPetals, title: "Petals in the air" },
-  { cat: "Birthdays", photo: photos.birthdayDecor, title: "Cake time" },
-  { cat: "Wedding", photo: photos.brideDetail, title: "Bridal details" },
-  { cat: "Drone", photo: photos.aerialHills, title: "Open country" },
+  { cat: "Wedding", photo: photos.reelBride, title: "Bridal portrait" },
 ];
 
 export default function Portfolio() {
@@ -35,11 +35,21 @@ export default function Portfolio() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">
           <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl text-[var(--gf-text)] leading-[1.05]">
-            Moments we <em className="italic text-[var(--gf-accent)]">live for</em>
+            Wedding and event{" "}
+            <em className="italic text-[var(--gf-accent)]">photography</em>
           </h2>
           <p className="text-[var(--gf-text-soft)] max-w-md">
-            The colours, rituals and faces we love to photograph. See our latest
-            shoots on Instagram.
+            Every photo here is from a real Gera Films shoot. See our latest work
+            on{" "}
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--gf-accent-text)] font-normal underline underline-offset-4"
+            >
+              Instagram
+            </a>
+            .
           </p>
         </div>
 
@@ -89,7 +99,6 @@ export default function Portfolio() {
               >
                 <Photo
                   photo={item.photo}
-                  sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 p-4 md:p-5 pt-16 bg-gradient-to-t from-black/80 to-transparent text-[var(--gf-text)]">

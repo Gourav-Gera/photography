@@ -32,8 +32,7 @@ export default function Footer() {
           </Link>
           <p className="mt-5 text-[var(--gf-text-soft)] max-w-sm leading-relaxed">
             Wedding photography, films, reels and bridal make-up from Ladwa,
-            Kurukshetra. Shooting love stories across the country since{" "}
-            {site.founded}.
+            Kurukshetra. Shooting love stories since {site.founded}.
           </p>
           <div className="flex items-center gap-3 mt-6">
             <a

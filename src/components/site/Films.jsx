@@ -50,7 +50,8 @@ export default function Films() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
           <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl leading-[1.05]">
-            Moving <em className="italic text-[var(--gf-accent)]">pictures</em>
+            Wedding and pre-wedding{" "}
+            <em className="italic text-[var(--gf-accent)]">films</em>
           </h2>
           <p className="text-[var(--gf-text-soft)] max-w-md">
             Our films are edited like short cinema: paced to feeling, scored

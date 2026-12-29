@@ -3,12 +3,6 @@ import { Link } from "react-router-dom";
 import Photo from "@/components/site/Photo";
 import { photos } from "@/data/photos";
 
-const stats = [
-  { value: "400+", label: "Weddings shot" },
-  { value: "50+", label: "Cities covered" },
-  { value: "98%", label: "Referrals" },
-];
-
 export default function About() {
   return (
     <section
@@ -34,7 +28,7 @@ export default function About() {
             data-testid="about-title"
             className="font-display font-light text-4xl md:text-5xl lg:text-6xl text-[var(--gf-text)] leading-[1.05]"
           >
-            A Ladwa studio with a{" "}
+            A Ladwa photography studio with a{" "}
             <em className="italic text-[var(--gf-accent)]">cinematic</em> soul
           </h2>
 
@@ -51,15 +45,6 @@ export default function About() {
               across Kurukshetra district and beyond.
             </p>
           </div>
-
-          <dl className="mt-10 grid grid-cols-3 gap-6 pt-8 border-t border-[var(--gf-border)]">
-            {stats.map((s) => (
-              <div key={s.label} className="flex flex-col-reverse justify-end">
-                <dt className="mt-1 text-sm text-[var(--gf-text-soft)]">{s.label}</dt>
-                <dd className="font-display text-3xl md:text-4xl text-[var(--gf-text)]">{s.value}</dd>
-              </div>
-            ))}
-          </dl>
 
           <Link to="#contact" className="gf-btn-primary mt-10">
             Book a Shoot

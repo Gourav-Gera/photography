@@ -13,7 +13,8 @@ export default function Pricing() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
           <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl text-[var(--gf-text)] leading-[1.05]">
-            Thoughtful <em className="italic text-[var(--gf-accent)]">packages</em>
+            Photography packages and{" "}
+            <em className="italic text-[var(--gf-accent)]">prices</em>
           </h2>
           <p className="text-[var(--gf-text-soft)] max-w-md">
             Starting points only. Every shoot is tailored around your days, your
@@ -37,7 +38,7 @@ export default function Pricing() {
                 <h3 className="font-display text-3xl md:text-4xl leading-none">{p.name}</h3>
                 {p.featured && (
                   <span className="flex-shrink-0 px-3 py-1 text-xs font-normal bg-[var(--gf-text)] text-[var(--gf-accent-deep)]">
-                    Most chosen
+                    For weddings
                   </span>
                 )}
               </div>

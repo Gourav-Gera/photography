@@ -8,7 +8,7 @@ export const faqs = [
   },
   {
     q: "Which areas do you cover?",
-    a: `We regularly work in and around ${site.areas.slice(0, -1).join(", ")} and ${site.areas.at(-1)}. We also travel across India for destination weddings.`,
+    a: `We take bookings in and around ${site.areas.slice(0, -1).join(", ")} and ${site.areas.at(-1)}. We can also travel for destination weddings.`,
   },
   {
     q: "Can I book haldi, mehndi and the wedding together?",

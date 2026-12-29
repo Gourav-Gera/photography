@@ -12,7 +12,7 @@ export default function Services() {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
           <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl text-[var(--gf-text)] leading-[1.05] max-w-2xl">
-            Everything your function needs,{" "}
+            Photography, films and make-up,{" "}
             <em className="italic text-[var(--gf-accent)]">under one roof</em>.
           </h2>
           <p className="max-w-md text-[var(--gf-text-soft)] text-base md:text-lg leading-relaxed">

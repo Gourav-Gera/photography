@@ -22,10 +22,16 @@ if (!headSlot.test(template) || !template.includes(rootSlot)) {
 }
 
 // Replacement functions keep "$" in the content from being treated as a pattern.
-const buildPage = (seo, url) =>
-  template
+const buildPage = (seo, url) => {
+  const body = render(url);
+  const h1Count = (body.match(/<h1[\s>]/g) ?? []).length;
+  if (h1Count !== 1) {
+    throw new Error(`${url} has ${h1Count} h1 tags, expected exactly 1`);
+  }
+  return template
     .replace(headSlot, () => headTags(seo))
-    .replace(rootSlot, () => `<div id="root">${render(url)}</div>`);
+    .replace(rootSlot, () => `<div id="root">${body}</div>`);
+};
 
 for (const seo of pages) {
   const dir = path.join(dist, seo.path);
@@ -35,11 +41,16 @@ for (const seo of pages) {
 
 await writeFile(path.join(dist, "404.html"), buildPage(notFoundSeo, "/404"));
 
-const urls = pages.map((p) => `  <url><loc>${site.url}${p.path}</loc></url>`);
+const urls = pages.map((p) => {
+  const images = p.images
+    .map((src) => `<image:image><image:loc>${src}</image:loc></image:image>`)
+    .join("");
+  return `  <url><loc>${site.url}${p.path}</loc>${images}</url>`;
+});
 await writeFile(
   path.join(dist, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join("\n")}
 </urlset>
 `

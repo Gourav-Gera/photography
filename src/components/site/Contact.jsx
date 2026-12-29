@@ -64,7 +64,7 @@ export default function Contact({ defaultEventType = eventTypes[0] }) {
             data-testid="contact-title"
             className="font-display font-light text-4xl md:text-5xl lg:text-6xl text-[var(--gf-text)] leading-[1.05]"
           >
-            Tell us your <em className="italic text-[var(--gf-accent)]">story</em>
+            Book your <em className="italic text-[var(--gf-accent)]">shoot</em>
           </h2>
           <p className="mt-6 text-[var(--gf-text-soft)] text-base md:text-lg leading-relaxed">
             Share a few details and we'll get back within 24 hours with

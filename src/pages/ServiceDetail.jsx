@@ -37,7 +37,6 @@ function ServicePage({ service }) {
             <Photo
               photo={cover}
               eager
-              sizes="(min-width: 1024px) 58vw, 100vw"
               className="w-full h-full object-cover object-[50%_35%]"
             />
             <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/80 to-transparent" />
@@ -102,7 +101,6 @@ function ServicePage({ service }) {
               <Photo
                 key={photo.src}
                 photo={photo}
-                sizes="(min-width: 768px) 50vw, 100vw"
                 className={`w-full object-cover ${
                   // An odd last photo fills the row instead of leaving a gap
                   i === gallery.length - 1 && gallery.length % 2 === 1
@@ -114,10 +112,38 @@ function ServicePage({ service }) {
           </section>
         )}
 
+        <section
+          data-testid="service-tips"
+          className="pb-20 md:pb-28 max-w-[1440px] mx-auto px-6 md:px-12"
+        >
+          <h2 className="font-display font-light text-4xl md:text-5xl text-[var(--gf-text)]">
+            Planning tips
+          </h2>
+          <ul className="mt-8 grid md:grid-cols-3 gap-6 md:gap-10">
+            {service.tips.map((tip) => (
+              <li
+                key={tip}
+                className="pt-5 border-t border-[var(--gf-border)] text-[var(--gf-text-soft)] leading-relaxed"
+              >
+                {tip}
+              </li>
+            ))}
+          </ul>
+          <p className="mt-10 text-[var(--gf-text-soft)]">
+            Planning your budget?{" "}
+            <Link
+              to="/#pricing"
+              className="text-[var(--gf-accent-text)] font-normal underline underline-offset-4"
+            >
+              See our photography packages and prices
+            </Link>
+          </p>
+        </section>
+
         <section className="py-20 md:py-28 bg-[var(--gf-surface)] transition-colors duration-500">
           <div className="max-w-[1440px] mx-auto px-6 md:px-12">
             <h2 className="font-display font-light text-4xl md:text-5xl text-[var(--gf-text)]">
-              Often booked together
+              More services in {site.address.city}
             </h2>
             <ul className="mt-10 grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-5">
               {related.map((s, i) => (

@@ -2,6 +2,7 @@ import { photos } from "./photos.js";
 
 // Adding a service here adds its card, page, footer link, enquiry option and
 // sitemap entry. `id` is the public URL, so do not change existing ones.
+// `tips` is planning advice for the service page: keep it general and true.
 export const services = [
   {
     id: "wedding-photography",
@@ -10,7 +11,12 @@ export const services = [
     short: "Every ritual, from baraat to vidaai.",
     desc: "Full-day coverage crafted like a timeless photo essay. We focus on the raw emotions, the stolen glances and the grand rituals that define your union.",
     covers: ["Baraat and milni", "Jaimala and stage", "Phere and vidaai", "Family portraits", "Bride and groom portraits", "Printed wedding album"],
-    images: [photos.wedding, photos.stage, photos.couple, photos.nightCouple, photos.hands],
+    tips: [
+      "Share the timings for baraat, jaimala and phere early, so the team is in place before each ritual starts.",
+      "Make a short list of the family groups you want. It keeps stage photos quick and nobody is missed.",
+      "Keep 20 to 30 minutes free for couple portraits before the stage gets busy.",
+    ],
+    images: [photos.wedding, photos.bride, photos.reception],
     seoTitle: "Wedding Photographer in Ladwa, Kurukshetra",
     seoDesc: "Wedding photography in Ladwa, Kurukshetra and nearby. Gera Films covers baraat, jaimala, phere and vidaai with candid photos, films and albums.",
   },
@@ -21,7 +27,12 @@ export const services = [
     short: "Colour, music and all the laughter.",
     desc: "The most colourful days of the wedding deserve their own story. We capture the haldi fun, the mehndi details and the family moments in between.",
     covers: ["Haldi ceremony", "Mehndi ceremony", "Mehndi design close-ups", "Sangeet and ladies' sangeet", "Candid family moments", "Short reels of the day"],
-    images: [photos.haldiBride, photos.haldiCouple, photos.mehndiBangles, photos.haldiPetals, photos.mehndiPalms],
+    tips: [
+      "Hold the haldi in daylight if you can. An open courtyard or terrace gives the cleanest yellow.",
+      "Mehndi close-ups look best once the design is finished and still dark, so call the photographer for that hour.",
+      "Plan one or two reel ideas in advance, such as the entry or a family dance.",
+    ],
+    images: [photos.familyDance, photos.reception],
     seoTitle: "Haldi & Mehndi Photography in Ladwa, Kurukshetra",
     seoDesc: "Candid haldi, mehndi and sangeet photography with reels in Ladwa, Kurukshetra and nearby towns. Call or WhatsApp Gera Films to check your date.",
   },
@@ -32,7 +43,12 @@ export const services = [
     short: "A day for just the two of you.",
     desc: "Cinematic portraits that hold the spark of the very first look. A day for just the two of you, away from the hustle of the wedding days.",
     covers: ["Outdoor couple shoot", "Hill-station and city locations", "Pre-wedding film", "Save-the-date reel", "Outfit and location ideas", "Edited photographs"],
-    images: [photos.rishikesh, photos.preWedding],
+    tips: [
+      "Start early. The first two hours after sunrise give soft light and empty locations.",
+      "Two or three outfits are enough for a day. Choose plain colours that stand out from the background.",
+      "Shoot a few weeks before the wedding, so the photos are ready for invitations and the save-the-date.",
+    ],
+    images: [photos.boat, photos.rishikesh, photos.preWedding],
     seoTitle: "Pre-Wedding Shoot in Ladwa, Kurukshetra",
     seoDesc: "Pre-wedding photo and video shoots by Gera Films, Ladwa. Couple portraits, save-the-date reels and films, near Kurukshetra or in the hills.",
   },
@@ -43,7 +59,12 @@ export const services = [
     short: "Vertical, trendy, ready to post.",
     desc: "Short vertical videos made for Instagram. From bridal entries and couple reels to birthdays and shop promotions, planned, shot and edited by our team.",
     covers: ["Bride and groom reels", "Haldi and mehndi reels", "Birthday and party reels", "Shop and brand reels", "Music and transitions", "Vertical edit for Instagram"],
-    images: [photos.reelGimbal, photos.reelEvent],
+    tips: [
+      "Send us two or three reels you like, so we understand the style and pace you want.",
+      "Pick the song before the shoot. The movements and cuts are planned around it.",
+      "For a shop reel, keep your best products and your offer ready before we arrive.",
+    ],
+    images: [photos.reelBride, photos.reelEngagement],
     seoTitle: "Instagram Reels Shoot in Ladwa, Kurukshetra",
     seoDesc: "Instagram reels shoot and editing in Ladwa, Kurukshetra. Wedding, haldi, birthday, couple and shop reels planned, shot and edited by Gera Films.",
   },
@@ -54,7 +75,12 @@ export const services = [
     short: "Your wedding, edited like a feature.",
     desc: "Long-form wedding films edited like a feature: rhythm, score, soul. We capture sound, movement and the voices that matter.",
     covers: ["Wedding highlight film", "Full-length wedding film", "Teaser for social media", "Colour grading", "Music and sound edit", "Drone shots on request"],
-    images: [photos.engagement, photos.wedding],
+    tips: [
+      "Decide early between a short highlight, a full-length film or both, because it changes the crew we bring.",
+      "Tell us about speeches, letters or surprise dances, so we can record the sound properly.",
+      "Share songs you love, and any you do not want in the film.",
+    ],
+    images: [photos.engagement, photos.wedding, photos.familyDance],
     seoTitle: "Cinematic Wedding Films in Ladwa, Kurukshetra",
     seoDesc: "Cinematic wedding videography in Ladwa and Kurukshetra. Teasers, highlight films and full wedding films shot and edited by Gera Films.",
   },
@@ -65,9 +91,14 @@ export const services = [
     short: "First birthdays, roka, engagements.",
     desc: "Roka, engagement, cake-smash and milestone birthdays: joy on film. Every small celebration deserves big memories.",
     covers: ["First birthdays", "Milestone birthdays", "Roka and engagement", "Anniversary parties", "Family functions", "Highlight reel"],
-    images: [photos.firstBirthday, photos.cake, photos.birthdayDecor],
+    tips: [
+      "For a first birthday, plan the photos around nap time. A rested baby makes all the difference.",
+      "Take decoration and family photos before the guests arrive and the cake is cut.",
+      "Tell us who the important family members are, so we photograph each of them with the birthday child.",
+    ],
+    images: [photos.birthdayParty, photos.firstBirthday, photos.engagementBride],
     seoTitle: "Birthday & Party Photographer in Ladwa, Kurukshetra",
-    seoDesc: "Birthday, roka, engagement and party photography in Ladwa, Kurukshetra. Photos, videos and reels for family functions of every size by Gera Films.",
+    seoDesc: "Birthday, roka, engagement and party photography in Ladwa, Kurukshetra. Photos, videos and reels for family functions by Gera Films.",
   },
   {
     id: "bridal-makeup-parlour",
@@ -76,7 +107,12 @@ export const services = [
     short: "Get ready with the same team.",
     desc: "Bridal and party make-up arranged together with your shoot, so your look, your timing and your photographs are planned by one team.",
     covers: ["Bridal make-up", "Engagement and roka looks", "Haldi and mehndi looks", "Party make-up", "Hair styling", "Make-up with photoshoot"],
-    images: [photos.bride, photos.brideDetail],
+    tips: [
+      "Share photos of your outfit and jewellery first, so the look is planned to match.",
+      "Tell us about allergies or sensitive skin before the day, and ask for a patch test.",
+      "Leave extra time between make-up and your entry, so there is no rush for bridal portraits.",
+    ],
+    images: [photos.engagementBride, photos.reelBride, photos.bride],
     seoTitle: "Bridal Makeup & Parlour in Ladwa, Kurukshetra",
     seoDesc: "Bridal make-up and parlour services in Ladwa, Kurukshetra, booked together with your wedding shoot. Contact Gera Films for dates and prices.",
   },
@@ -87,7 +123,12 @@ export const services = [
     short: "Your venue and baraat from the sky.",
     desc: "Sweeping aerials that give your day a sense of landscape and scale. Perfect for baraats, farmhouses and grand outdoor venues.",
     covers: ["Baraat from above", "Venue and decoration", "Pre-wedding aerials", "Outdoor functions", "Aerial photographs", "Edited into your film"],
-    images: [photos.aerialRiver, photos.aerialHills],
+    tips: [
+      "Send us the venue location early. Drones cannot fly near airports and in other restricted areas.",
+      "The hour before sunset is the best time for venue and baraat shots.",
+      "Rain and strong wind can stop a drone from flying, so treat aerial shots as weather dependent.",
+    ],
+    images: [photos.rishikesh, photos.boat],
     seoTitle: "Drone Shoot for Weddings in Ladwa, Kurukshetra",
     seoDesc: "Drone videography for weddings, baraats, pre-wedding shoots and outdoor functions in Ladwa, Kurukshetra and nearby towns by Gera Films.",
   },
@@ -98,9 +139,14 @@ export const services = [
     short: "We travel with your story.",
     desc: "Goa, Udaipur, Jaipur or abroad: we travel with your story. One team for every function of a multi-day wedding.",
     covers: ["Multi-day coverage", "Photo and film crew", "Drone coverage", "Welcome and sangeet nights", "Couple portraits on location", "Albums and feature film"],
-    images: [photos.nightCouple, photos.rishikesh],
-    seoTitle: "Destination Wedding Photographer from Kurukshetra",
-    seoDesc: "Destination wedding photography and films by Gera Films, Ladwa. One travelling team for multi-day weddings in Goa, Udaipur, Jaipur and beyond.",
+    tips: [
+      "Book the team as soon as the venue is fixed, because travel and stay need to be arranged too.",
+      "Share the full plan for every function, including the welcome dinner and sangeet.",
+      "Ask your venue about photography timings and drone rules before the wedding week.",
+    ],
+    images: [photos.preWedding, photos.rishikesh, photos.wedding],
+    seoTitle: "Destination Wedding Photographer, Kurukshetra",
+    seoDesc: "Destination wedding photography and films by Gera Films, Ladwa. One team that travels with you for multi-day weddings in Goa, Udaipur, Jaipur or beyond.",
   },
 ];
 
