@@ -18,6 +18,15 @@ const alts = {
   engagementBride: "Smiling bride-to-be with emerald jewellery at her engagement by Gera Films",
   reelBride: "Bridal look from an Instagram reel by Gera Films",
   reelEngagement: "Engagement look from an Instagram reel by Gera Films",
+  drone: "Drone view of a couple in the middle of a round fountain, by Gera Films",
+  anniversary: "Couple laughing and holding hands at a family celebration, by Gera Films",
+  brideRed: "Bride in red with a nose ring and closed eyes, photographed by Gera Films",
+  brideReady: "Bride getting ready while her dupatta is set, photographed by Gera Films",
+  doorCouple: "Couple in sunglasses at a yellow doorway on a pre-wedding shoot by Gera Films",
+  nightCouple: "Couple holding each other under evening lights on a pre-wedding shoot by Gera Films",
+  toddler: "Laughing toddler in a park at a pre-birthday shoot by Gera Films",
+  brideOutdoor: "Bride in a black and pink lehenga standing in a garden, by Gera Films",
+  veil: "Black and white portrait of a smiling bride in a dupatta, by Gera Films",
 };
 
 export const photos = Object.fromEntries(

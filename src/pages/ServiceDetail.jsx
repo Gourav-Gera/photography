@@ -7,7 +7,9 @@ import Contact from "@/components/site/Contact";
 import FloatingCTA from "@/components/site/FloatingCTA";
 import Photo from "@/components/site/Photo";
 import ServiceCard from "@/components/site/ServiceCard";
+import FilmGrid from "@/components/site/FilmGrid";
 import NotFound from "@/pages/NotFound";
+import { filmsFor } from "@/data/films";
 import { getService, services } from "@/data/services";
 import { serviceSeo } from "@/data/seo";
 import { site, whatsappUrl } from "@/data/site";
@@ -25,6 +27,7 @@ function ServicePage({ service }) {
   useSeo(useMemo(() => serviceSeo(service), [service]));
 
   const [cover, ...gallery] = service.images;
+  const films = filmsFor(service.id);
   const index = services.indexOf(service);
   const related = [1, 2, 3].map((n) => services[(index + n) % services.length]);
 
@@ -113,6 +116,18 @@ function ServicePage({ service }) {
                 }`}
               />
             ))}
+          </section>
+        )}
+
+        {films.length > 0 && (
+          <section
+            data-testid="service-films"
+            className="pb-20 md:pb-28 max-w-[1440px] mx-auto px-6 md:px-12"
+          >
+            <h2 className="mb-8 font-display font-light text-4xl md:text-5xl text-[var(--gf-text)]">
+              Watch our films
+            </h2>
+            <FilmGrid films={films} />
           </section>
         )}
 

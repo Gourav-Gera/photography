@@ -13,7 +13,8 @@ const dir = path.join(root, "public", publicPath);
 const video = (id) => `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
 const reel = (id) => `https://i.ytimg.com/vi/${id}/oardefault.jpg`;
 
-// [source, output name, x% and y% of the point to keep in view when cropping].
+// [source, output name, x% and y% of the point to keep in view when cropping,
+// and for covers with plain bars: the first and last pixel row of the picture].
 // A source is a file in public/films/images or a cover from our YouTube channel.
 const sources = {
   wedding: ["wedding-highlight.webp", "wedding-highlight", 45, 30],
@@ -29,6 +30,15 @@ const sources = {
   engagementBride: [video("3B_w8Ho4oq0"), "engagement-bride", 62, 50],
   reelBride: [reel("38vjX2rZrec"), "bridal-look-reel", 50, 20],
   reelEngagement: [reel("9HU-XaCXayY"), "engagement-look-reel", 50, 20],
+  drone: [video("OoeIWPkYvPg"), "drone-fountain", 50, 50, [74, 646]],
+  anniversary: [video("CJg646uGcPQ"), "family-celebration", 59, 50, [78, 641]],
+  brideRed: [video("jvdmeoQV7YA"), "bride-in-red", 31, 50, [67, 653]],
+  brideReady: [video("tUNBXqa2ZMU"), "bride-getting-ready", 31, 50, [64, 656]],
+  doorCouple: [video("F79dRbf5Fts"), "pre-wedding-doorway", 50, 50, [80, 639]],
+  nightCouple: [video("MURgJnzpfDc"), "pre-wedding-night", 28, 50, [63, 656]],
+  toddler: [video("lMsDcgD-tMM"), "pre-birthday-shoot", 48, 50, [70, 649]],
+  brideOutdoor: [video("Af_855_0gas"), "bride-full-length", 60, 50, [61, 641]],
+  veil: [video("6btWZ72rsoE"), "bride-black-and-white", 54, 50, [52, 676]],
 };
 
 const load = async (source) => {
@@ -59,8 +69,14 @@ const save = (image, name, widths, format = "webp") =>
     })
   );
 
-const makePhoto = async ([source, name, x, y]) => {
-  const input = await load(source);
+const removeBars = async (input, [top, bottom]) => {
+  const { width } = await sharp(input).metadata();
+  return sharp(input).extract({ left: 0, top, width, height: bottom - top }).png().toBuffer();
+};
+
+const makePhoto = async ([source, name, x, y, rows]) => {
+  const original = await load(source);
+  const input = rows ? await removeBars(original, rows) : original;
   const { width, height } = await sharp(input).metadata();
 
   // 3:4 crop for cards and phones, placed the same way as CSS object-position.

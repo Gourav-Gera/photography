@@ -1,30 +1,18 @@
 import React, { useState } from "react";
 import Photo from "@/components/site/Photo";
-import { photos } from "@/data/photos";
+import PhotoViewer from "@/components/site/PhotoViewer";
+import { categories, firstShown, gallery } from "@/data/gallery";
 import { site } from "@/data/site";
-
-const categories = ["All", "Wedding", "Engagement", "Pre-Wedding", "Birthdays"];
-
-// Our own work only. Add a haldi or drone category once we have photos for it.
-const work = [
-  { cat: "Wedding", photo: photos.wedding, title: "Two families, one evening" },
-  { cat: "Pre-Wedding", photo: photos.rishikesh, title: "By the river, Rishikesh" },
-  { cat: "Engagement", photo: photos.reelEngagement, title: "The engagement look" },
-  { cat: "Birthdays", photo: photos.birthdayParty, title: "First birthday party" },
-  { cat: "Wedding", photo: photos.bride, title: "The Ladwa bride" },
-  { cat: "Engagement", photo: photos.familyDance, title: "Ring ceremony dance" },
-  { cat: "Pre-Wedding", photo: photos.boat, title: "Just the two of them" },
-  { cat: "Wedding", photo: photos.reception, title: "Reception evening" },
-  { cat: "Engagement", photo: photos.engagement, title: "Just engaged" },
-  { cat: "Pre-Wedding", photo: photos.preWedding, title: "In the hills" },
-  { cat: "Birthdays", photo: photos.firstBirthday, title: "First year" },
-  { cat: "Wedding", photo: photos.reelBride, title: "Bridal portrait" },
-];
 
 export default function Portfolio() {
   const [filter, setFilter] = useState("All");
   const [touched, setTouched] = useState(false);
-  const items = filter === "All" ? work : work.filter((w) => w.cat === filter);
+  const [showAll, setShowAll] = useState(false);
+  const [viewing, setViewing] = useState(null);
+
+  const all = filter === "All";
+  const items = all ? gallery : gallery.filter((item) => item.cat === filter);
+  const shown = all && !showAll ? items.slice(0, firstShown) : items;
 
   return (
     <section
@@ -84,33 +72,71 @@ export default function Portfolio() {
         </div>
 
         {/* The key restarts the fade each time the filter changes */}
-        <div
+        <ul
           key={filter}
           className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 ${
             touched ? "gf-fade" : ""
           }`}
         >
-          {items.map((item, i) => (
-            <figure
-              key={item.title}
-              className="on-dark group relative overflow-hidden aspect-[3/4]"
-              data-testid={`portfolio-item-${i}`}
-            >
-              <Photo
-                photo={item.photo}
-                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, calc(50vw - 30px)"
-                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <figcaption className="absolute inset-x-0 bottom-0 p-4 md:p-5 pt-16 bg-gradient-to-t from-black/80 to-transparent text-[var(--gf-text)]">
-                <span className="block font-display text-xl md:text-2xl leading-tight">
-                  {item.title}
-                </span>
-                <span className="text-sm text-[var(--gf-text-soft)]">{item.cat}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
+          {shown.map((item, i) => {
+            const large = all && i === 0;
+            return (
+              <li key={item.title} className={large ? "col-span-2 row-span-2" : undefined}>
+                <button
+                  type="button"
+                  onClick={() => setViewing(i)}
+                  data-testid={`portfolio-item-${i}`}
+                  className={`on-dark group relative block w-full overflow-hidden bg-black text-left focus-visible:-outline-offset-4 ${
+                    large ? "aspect-[3/4] md:aspect-auto md:h-full" : "aspect-[3/4]"
+                  }`}
+                >
+                  <Photo
+                    photo={item.photo}
+                    sizes={
+                      large
+                        ? "(min-width: 1024px) 50vw, (min-width: 768px) 67vw, 100vw"
+                        : "(min-width: 1024px) 25vw, (min-width: 768px) 33vw, calc(50vw - 30px)"
+                    }
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <span className="absolute inset-x-0 bottom-0 p-4 md:p-5 pt-16 bg-gradient-to-t from-black/80 to-transparent text-[var(--gf-text)]">
+                    <span className="sr-only">View photo: </span>
+                    <span
+                      className={`block font-display leading-tight ${
+                        large ? "text-2xl md:text-4xl" : "text-xl md:text-2xl"
+                      }`}
+                    >
+                      {item.title}
+                    </span>
+                    <span className="text-sm text-[var(--gf-text-soft)]">{item.cat}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+
+        {shown.length < items.length && (
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            data-testid="portfolio-show-all"
+            className="gf-btn-secondary mt-10"
+          >
+            Show all {items.length} photos
+          </button>
+        )}
       </div>
+
+      {/* The viewer goes through every photo of the filter, also the hidden ones */}
+      {viewing !== null && (
+        <PhotoViewer
+          items={items}
+          index={viewing}
+          onChange={setViewing}
+          onClose={() => setViewing(null)}
+        />
+      )}
     </section>
   );
 }

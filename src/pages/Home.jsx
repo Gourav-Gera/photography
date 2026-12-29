@@ -6,6 +6,7 @@ import Portfolio from "@/components/site/Portfolio";
 import Films from "@/components/site/Films";
 import About from "@/components/site/About";
 import Pricing from "@/components/site/Pricing";
+import Process from "@/components/site/Process";
 import Faq from "@/components/site/Faq";
 import Contact from "@/components/site/Contact";
 import Footer from "@/components/site/Footer";
@@ -26,6 +27,7 @@ export default function Home() {
         <Films />
         <About />
         <Pricing />
+        <Process />
         <Faq />
         <Contact />
       </main>

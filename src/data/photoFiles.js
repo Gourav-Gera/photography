@@ -512,5 +512,338 @@ export const photoFiles = {
         "width": 828
       }
     ]
+  },
+  "drone": {
+    "position": "50% 50%",
+    "full": [
+      {
+        "src": "/films/images/drone-fountain-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/films/images/drone-fountain-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/films/images/drone-fountain-1280.webp",
+        "width": 1280
+      }
+    ],
+    "portrait": [
+      {
+        "src": "/films/images/drone-fountain-portrait-360.webp",
+        "width": 360
+      },
+      {
+        "src": "/films/images/drone-fountain-portrait-429.webp",
+        "width": 429
+      }
+    ],
+    "portraitAvif": [
+      {
+        "src": "/films/images/drone-fountain-portrait-360.avif",
+        "width": 360
+      },
+      {
+        "src": "/films/images/drone-fountain-portrait-429.avif",
+        "width": 429
+      }
+    ]
+  },
+  "anniversary": {
+    "position": "59% 50%",
+    "full": [
+      {
+        "src": "/films/images/family-celebration-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/films/images/family-celebration-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/films/images/family-celebration-1280.webp",
+        "width": 1280
+      }
+    ],
+    "portrait": [
+      {
+        "src": "/films/images/family-celebration-portrait-360.webp",
+        "width": 360
+      },
+      {
+        "src": "/films/images/family-celebration-portrait-422.webp",
+        "width": 422
+      }
+    ],
+    "portraitAvif": [
+      {
+        "src": "/films/images/family-celebration-portrait-360.avif",
+        "width": 360
+      },
+      {
+        "src": "/films/images/family-celebration-portrait-422.avif",
+        "width": 422
+      }
+    ]
+  },
+  "brideRed": {
+    "position": "31% 50%",
+    "full": [
+      {
+        "src": "/films/images/bride-in-red-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/films/images/bride-in-red-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/films/images/bride-in-red-1280.webp",
+        "width": 1280
+      }
+    ],
+    "portrait": [
+      {
+        "src": "/films/images/bride-in-red-portrait-360.webp",
+        "width": 360
+      },
+      {
+        "src": "/films/images/bride-in-red-portrait-440.webp",
+        "width": 440
+      }
+    ],
+    "portraitAvif": [
+      {
+        "src": "/films/images/bride-in-red-portrait-360.avif",
+        "width": 360
+      },
+      {
+        "src": "/films/images/bride-in-red-portrait-440.avif",
+        "width": 440
+      }
+    ]
+  },
+  "brideReady": {
+    "position": "31% 50%",
+    "full": [
+      {
+        "src": "/films/images/bride-getting-ready-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/films/images/bride-getting-ready-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/films/images/bride-getting-ready-1280.webp",
+        "width": 1280
+      }
+    ],
+    "portrait": [
+      {
+        "src": "/films/images/bride-getting-ready-portrait-360.webp",
+        "width": 360
+      },
+      {
+        "src": "/films/images/bride-getting-ready-portrait-444.webp",
+        "width": 444
+      }
+    ],
+    "portraitAvif": [
+      {
+        "src": "/films/images/bride-getting-ready-portrait-360.avif",
+        "width": 360
+      },
+      {
+        "src": "/films/images/bride-getting-ready-portrait-444.avif",
+        "width": 444
+      }
+    ]
+  },
+  "doorCouple": {
+    "position": "50% 50%",
+    "full": [
+      {
+        "src": "/films/images/pre-wedding-doorway-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/films/images/pre-wedding-doorway-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/films/images/pre-wedding-doorway-1280.webp",
+        "width": 1280
+      }
+    ],
+    "portrait": [
+      {
+        "src": "/films/images/pre-wedding-doorway-portrait-360.webp",
+        "width": 360
+      },
+      {
+        "src": "/films/images/pre-wedding-doorway-portrait-419.webp",
+        "width": 419
+      }
+    ],
+    "portraitAvif": [
+      {
+        "src": "/films/images/pre-wedding-doorway-portrait-360.avif",
+        "width": 360
+      },
+      {
+        "src": "/films/images/pre-wedding-doorway-portrait-419.avif",
+        "width": 419
+      }
+    ]
+  },
+  "nightCouple": {
+    "position": "28% 50%",
+    "full": [
+      {
+        "src": "/films/images/pre-wedding-night-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/films/images/pre-wedding-night-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/films/images/pre-wedding-night-1280.webp",
+        "width": 1280
+      }
+    ],
+    "portrait": [
+      {
+        "src": "/films/images/pre-wedding-night-portrait-360.webp",
+        "width": 360
+      },
+      {
+        "src": "/films/images/pre-wedding-night-portrait-445.webp",
+        "width": 445
+      }
+    ],
+    "portraitAvif": [
+      {
+        "src": "/films/images/pre-wedding-night-portrait-360.avif",
+        "width": 360
+      },
+      {
+        "src": "/films/images/pre-wedding-night-portrait-445.avif",
+        "width": 445
+      }
+    ]
+  },
+  "toddler": {
+    "position": "48% 50%",
+    "full": [
+      {
+        "src": "/films/images/pre-birthday-shoot-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/films/images/pre-birthday-shoot-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/films/images/pre-birthday-shoot-1280.webp",
+        "width": 1280
+      }
+    ],
+    "portrait": [
+      {
+        "src": "/films/images/pre-birthday-shoot-portrait-360.webp",
+        "width": 360
+      },
+      {
+        "src": "/films/images/pre-birthday-shoot-portrait-434.webp",
+        "width": 434
+      }
+    ],
+    "portraitAvif": [
+      {
+        "src": "/films/images/pre-birthday-shoot-portrait-360.avif",
+        "width": 360
+      },
+      {
+        "src": "/films/images/pre-birthday-shoot-portrait-434.avif",
+        "width": 434
+      }
+    ]
+  },
+  "brideOutdoor": {
+    "position": "60% 50%",
+    "full": [
+      {
+        "src": "/films/images/bride-full-length-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/films/images/bride-full-length-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/films/images/bride-full-length-1280.webp",
+        "width": 1280
+      }
+    ],
+    "portrait": [
+      {
+        "src": "/films/images/bride-full-length-portrait-360.webp",
+        "width": 360
+      },
+      {
+        "src": "/films/images/bride-full-length-portrait-435.webp",
+        "width": 435
+      }
+    ],
+    "portraitAvif": [
+      {
+        "src": "/films/images/bride-full-length-portrait-360.avif",
+        "width": 360
+      },
+      {
+        "src": "/films/images/bride-full-length-portrait-435.avif",
+        "width": 435
+      }
+    ]
+  },
+  "veil": {
+    "position": "54% 50%",
+    "full": [
+      {
+        "src": "/films/images/bride-black-and-white-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/films/images/bride-black-and-white-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/films/images/bride-black-and-white-1280.webp",
+        "width": 1280
+      }
+    ],
+    "portrait": [
+      {
+        "src": "/films/images/bride-black-and-white-portrait-360.webp",
+        "width": 360
+      },
+      {
+        "src": "/films/images/bride-black-and-white-portrait-468.webp",
+        "width": 468
+      }
+    ],
+    "portraitAvif": [
+      {
+        "src": "/films/images/bride-black-and-white-portrait-360.avif",
+        "width": 360
+      },
+      {
+        "src": "/films/images/bride-black-and-white-portrait-468.avif",
+        "width": 468
+      }
+    ]
   }
 };
