@@ -1,89 +1,122 @@
 import React from "react";
-import { Instagram, Youtube, Mail, Phone } from "lucide-react";
+import { Instagram, Youtube, Mail, MapPin, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
+import { fullAddress, mapsUrl, site } from "@/data/site";
+import { services } from "@/data/services";
+
+const explore = [
+  { label: "Work", to: "/#portfolio" },
+  { label: "Films", to: "/#films" },
+  { label: "About", to: "/#about" },
+  { label: "Pricing", to: "/#pricing" },
+  { label: "FAQ", to: "/#faq" },
+  { label: "Contact", to: "#contact" },
+];
+
+const heading = "font-display text-xl";
+const link =
+  "inline-block py-1 text-[var(--gf-text-soft)] hover:text-[var(--gf-accent-text)] text-sm transition-colors";
+const social =
+  "w-11 h-11 flex items-center justify-center border border-[var(--gf-border)] hover:bg-[var(--gf-accent-deep)] hover:border-[var(--gf-accent-deep)] transition-colors";
 
 export default function Footer() {
-    return (
-        <footer
-            data-testid="footer"
-    className="bg-[#2C2A29] dark:bg-black text-[#FDFBF7] pt-20 pb-10 transition-colors duration-500"
-        >
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid md:grid-cols-12 gap-12">
-            <div className="md:col-span-5">
-                <div className="flex items-baseline gap-2">
-                    <span className="font-display text-3xl">Gera</span>
-                        <span className="font-display italic text-3xl text-[var(--gf-accent)]">
-    Films
-            </span>
-          </div>
-        <p className="mt-5 text-[#FDFBF7]/70 max-w-sm font-light leading-relaxed">
-            A small wedding & cinematic studio from India, shooting love
-            stories across the country and beyond since 2017.
+  return (
+    <footer
+      data-testid="footer"
+      className="on-dark bg-black text-[var(--gf-text)] pt-16 md:pt-20 pb-28 lg:pb-10"
+    >
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-12 gap-10 md:gap-12">
+        <div className="col-span-2 md:col-span-4">
+          <Link to="/" className="inline-flex items-baseline gap-2 font-display text-3xl">
+            Gera <span className="italic text-[var(--gf-accent)]">Films</span>
+          </Link>
+          <p className="mt-5 text-[var(--gf-text-soft)] max-w-sm leading-relaxed">
+            Wedding photography, films, reels and bridal make-up from Ladwa,
+            Kurukshetra. Shooting love stories across the country since{" "}
+            {site.founded}.
           </p>
-        </div>
-
-        <div className="md:col-span-3">
-            <span className="overline" style={{ color: "var(--gf-accent)" }}>
-    Explore
-          </span>
-        <ul className="mt-5 space-y-3">
-    {
-        ["Work", "Services", "Films", "About", "Pricing", "Contact"].map(
-            (l) => (
-            <li key={l}>
-                <a
-                    href={`#${l.toLowerCase()}`}
-                    data-testid={`footer-link-${l.toLowerCase()}`}
-                                        className="text-[#FDFBF7]/70 hover:text-[var(--gf-accent)] text-sm transition-colors"
-                  >
-                {l}
-            </a>
-                </li>
-              )
-            )}
-          </ul>
-        </div>
-
-        <div className="md:col-span-4">
-            <span className="overline" style={{ color: "var(--gf-accent)" }}>
-    Studio
-          </span>
-        <ul className="mt-5 space-y-3 text-[#FDFBF7]/80 text-sm font-light">
-            <li className="flex items-center gap-3">
-                <Phone size={ 14} /> +91 7206875837
-            </li>
-        <li className="flex items-center gap-3">
-            <Mail size={ 14} /> geraphotography5@gmail.com
-            </li>
-        <li>12, Indri Road, Ladwa, Haryana 132041</li>
-          </ul>
-        <div className="flex items-center gap-4 mt-6">
+          <div className="flex items-center gap-3 mt-6">
             <a
-            href="https://www.instagram.com/gera_films_ladwa/"
-            target="_blank"
-            rel="noreferrer"
-            data-testid="footer-instagram"
-            className="w-10 h-10 flex items-center justify-center border border-[#FDFBF7]/30 hover:bg-[#C88775] hover:border-[#C88775] transition-colors"
-        >
-        <Instagram size={16} />
+              href={site.instagram}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Gera Films on Instagram"
+              data-testid="footer-instagram"
+              className={social}
+            >
+              <Instagram size={16} />
             </a>
-        <a
-            href="https://www.youtube.com/@pankajgeraphotography1934"
-            target="_blank"
-            rel="noreferrer"
-            data-testid="footer-youtube"
-            className="w-10 h-10 flex items-center justify-center border border-[#FDFBF7]/30 hover:bg-[#C88775] hover:border-[#C88775] transition-colors"
-        >
+            <a
+              href={site.youtube}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Gera Films on YouTube"
+              data-testid="footer-youtube"
+              className={social}
+            >
               <Youtube size={16} />
             </a>
           </div>
         </div>
+
+        <nav aria-label="Services" className="md:col-span-3">
+          <h2 className={heading}>Services</h2>
+          <ul className="mt-4 space-y-1">
+            {services.map((s) => (
+              <li key={s.id}>
+                <Link to={`/service/${s.id}`} className={link}>
+                  {s.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Explore" className="md:col-span-2">
+          <h2 className={heading}>Explore</h2>
+          <ul className="mt-4 space-y-1">
+            {explore.map((l) => (
+              <li key={l.label}>
+                <Link
+                  to={l.to}
+                  data-testid={`footer-link-${l.label.toLowerCase()}`}
+                  className={link}
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="col-span-2 md:col-span-3">
+          <h2 className={heading}>Studio</h2>
+          <address className="mt-4 space-y-2 not-italic">
+            <a href={`tel:${site.phone}`} className={`${link} !flex items-start gap-3`}>
+              <Phone size={14} className="mt-1 flex-shrink-0" /> {site.phoneDisplay}
+            </a>
+            <a href={`mailto:${site.email}`} className={`${link} !flex items-start gap-3 break-all`}>
+              <Mail size={14} className="mt-1 flex-shrink-0" /> {site.email}
+            </a>
+            <a
+              href={mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              className={`${link} !flex items-start gap-3`}
+            >
+              <MapPin size={14} className="mt-1 flex-shrink-0" /> {fullAddress}
+            </a>
+          </address>
+        </div>
       </div>
 
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12 mt-16 pt-6 border-t border-[#FDFBF7]/10 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-[#FDFBF7]/50">
-            <span >© { new Date().getFullYear() } Gera Films.All rights reserved.</span>
-                <span className="overline" style={{ color: "var(--gf-accent)" }}>
-          Crafted with care
-        </span>
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 mt-14">
+        <div className="pt-6 border-t border-[var(--gf-border)] flex flex-col gap-3 text-sm text-[var(--gf-text-soft)]">
+          <p>Serving {site.areas.join(", ")} and nearby towns.</p>
+          <p suppressHydrationWarning>
+            © {new Date().getFullYear()} {site.name}. All rights reserved.
+          </p>
+        </div>
       </div>
     </footer>
   );

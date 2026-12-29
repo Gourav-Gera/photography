@@ -10,6 +10,10 @@ export default defineConfig({
       '@': path.resolve(__dirname, './src'),
     },
   },
+  // Bundle dependencies into the prerender build so Node can load it directly.
+  ssr: {
+    noExternal: true,
+  },
   server: {
     proxy: {
       '/api': {

@@ -6,25 +6,31 @@ import Portfolio from "@/components/site/Portfolio";
 import Films from "@/components/site/Films";
 import About from "@/components/site/About";
 import Pricing from "@/components/site/Pricing";
-import Testimonials from "@/components/site/Testimonials";
+import Faq from "@/components/site/Faq";
 import Contact from "@/components/site/Contact";
 import Footer from "@/components/site/Footer";
 import FloatingCTA from "@/components/site/FloatingCTA";
+import { homeSeo } from "@/data/seo";
+import { useSeo } from "@/lib/useSeo";
 
 export default function Home() {
-    return (
-        <main data-testid="home-page">
-            <Navbar />
-      <Hero />
-      <Services />
-      <Portfolio />
-      <Films />
-      <About />
-      <Pricing />
-      <Testimonials />
-      <Contact />
+  useSeo(homeSeo);
+
+  return (
+    <>
+      <Navbar />
+      <main data-testid="home-page">
+        <Hero />
+        <Services />
+        <Portfolio />
+        <Films />
+        <About />
+        <Pricing />
+        <Faq />
+        <Contact />
+      </main>
       <Footer />
       <FloatingCTA />
-    </main>
+    </>
   );
 }

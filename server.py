@@ -146,18 +146,6 @@ async def create_inquiry(payload: InquiryCreate, background_tasks: BackgroundTas
         raise HTTPException(status_code=500, detail=f"Could not save inquiry: {str(e)}")
 
 
-@api_router.get("/inquiries", response_model=List[Inquiry])
-async def list_inquiries():
-    items = await db.inquiries.find({}, {"_id": 0}).sort("created_at", -1).to_list(500)
-    for it in items:
-        if isinstance(it.get('created_at'), str):
-            try:
-                it['created_at'] = datetime.fromisoformat(it['created_at'])
-            except Exception:
-                it['created_at'] = datetime.now(timezone.utc)
-    return items
-
-
 # Include the router in the main app
 app.include_router(api_router)
 

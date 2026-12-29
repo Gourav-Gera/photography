@@ -1,133 +1,109 @@
 import React from "react";
 import { Check } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const packages = [
-    {
-        name: "The Intimate",
+  {
+    name: "The Intimate",
     tagline: "Roka · Birthday · Small Function",
-    price: "₹ 35,000",
-    onwards: "onwards",
+    price: "₹35,000",
     includes: [
-"1 Photographer · 4 hours",
-"200+ edited photographs",
-"30-second highlight reel",
-"Online private gallery",
+      "1 Photographer · 4 hours",
+      "200+ edited photographs",
+      "30-second highlight reel",
+      "Online private gallery",
     ],
   },
-{
+  {
     name: "The Signature",
     featured: true,
-        tagline: "Wedding · Pre-Wedding",
-    price: "₹ 1,20,000",
-    onwards: "onwards",
+    tagline: "Wedding · Pre-Wedding",
+    price: "₹1,20,000",
     includes: [
-        "2 Photographers + 1 Cinematographer",
-        "Full-day coverage",
-        "500+ edited photographs",
-        "3–5 min cinematic film",
-        "Private hand-bound album (60 pgs)",
+      "2 Photographers + 1 Cinematographer",
+      "Full-day coverage",
+      "500+ edited photographs",
+      "3–5 min cinematic film",
+      "Private hand-bound album (60 pgs)",
     ],
   },
-{
+  {
     name: "The Odyssey",
     tagline: "Destination · Multi-day",
-    price: "₹ 2,85,000",
-    onwards: "onwards",
+    price: "₹2,85,000",
     includes: [
-        "4-person crew + drone pilot",
-        "Up to 3 days coverage",
-        "800+ edited photographs",
-        "7–10 min feature film + teaser",
-        "Two premium albums + USB keepsake",
+      "4-person crew + drone pilot",
+      "Up to 3 days coverage",
+      "800+ edited photographs",
+      "7–10 min feature film + teaser",
+      "Two premium albums + USB keepsake",
     ],
   },
 ];
 
 export default function Pricing() {
-    return (
-        <section
-            id="pricing"
-    data-testid="pricing-section"
-    className="py-24 md:py-32 lg:py-40 bg-[var(--gf-bg)] transition-colors duration-500"
-        >
-        <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-16">
-                <div >
-                <span className="overline">Investment</span>
-                    <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl text-[var(--gf-text)] mt-3 leading-[1.05]">
-    Thoughtful <em className="italic text-[var(--gf-accent)]">packages</em>
-            </h2>
-          </div>
-        <p className="text-[var(--gf-text-soft)] max-w-md font-light">
-            Starting points — every shoot is eventually tailored around your
-    days, your guest count, and your story.Custom quotes on request.
+  return (
+    <section
+      id="pricing"
+      data-testid="pricing-section"
+      className="py-20 md:py-28 bg-[var(--gf-surface)] transition-colors duration-500"
+    >
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">
+          <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl text-[var(--gf-text)] leading-[1.05]">
+            Thoughtful <em className="italic text-[var(--gf-accent)]">packages</em>
+          </h2>
+          <p className="text-[var(--gf-text-soft)] max-w-md">
+            Starting points only. Every shoot is tailored around your days, your
+            guest count and your story. For haldi, mehndi, reels or make-up, ask
+            us for a custom quote.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-    {
-        packages.map((p, i) => (
+        <div className="grid lg:grid-cols-3 gap-5 md:gap-6">
+          {packages.map((p, i) => (
             <div
-                key={p.name}
-                data-testid={`pricing-card-${i}`}
-                className={`p-8 md:p-10 flex flex-col ${p.featured
-                        ? "bg-[var(--gf-accent)] text-white border border-[var(--gf-accent)]"
-                  : "bg-transparent text-[var(--gf-text)] border border-[var(--gf-border)] hover:border-[var(--gf-accent)]/40 transition-colors"
-              } `}
+              key={p.name}
+              data-testid={`pricing-card-${i}`}
+              className={`p-7 md:p-10 flex flex-col text-[var(--gf-text)] ${
+                p.featured
+                  ? "on-dark bg-[var(--gf-accent-deep)]"
+                  : "bg-[var(--gf-bg)] transition-colors duration-500"
+              }`}
             >
-              {p.featured && (
-                <span className="overline mb-5 text-white/80">
-                  Most Chosen
-                </span>
-              )}
-              <h3 className="font-display text-3xl md:text-4xl font-light leading-none">
-                {p.name}
-              </h3>
-              <p
-                className={`text-sm font-light mt-2 ${
-        p.featured ? "text-white/75" : "text-[var(--gf-text-soft)]"
-    } `}
-              >
-                {p.tagline}
-              </p>
-              <div className="mt-8 flex items-baseline gap-2">
-                <span className="font-display text-4xl md:text-5xl font-light">
-                  {p.price}
-                </span>
-                <span
-                  className={`text-xs uppercase tracking-[0.2em] ${
-        p.featured ? "text-white/75" : "text-[var(--gf-text-soft)]"
-    } `}
-                >
-                  {p.onwards}
-                </span>
+              <div className="flex items-start justify-between gap-4">
+                <h3 className="font-display text-3xl md:text-4xl leading-none">{p.name}</h3>
+                {p.featured && (
+                  <span className="flex-shrink-0 px-3 py-1 text-xs font-normal bg-[var(--gf-text)] text-[var(--gf-accent-deep)]">
+                    Most chosen
+                  </span>
+                )}
               </div>
-              <ul
-                className={`mt-8 space-y-3 flex-1 ${
-        p.featured ? "text-white/90" : "text-[var(--gf-text-soft)]"
-    } `}
-              >
+              <p className="text-sm mt-3 text-[var(--gf-text-soft)]">{p.tagline}</p>
+              <p className="mt-8 flex items-baseline gap-2">
+                <span className="font-display text-4xl md:text-5xl">{p.price}</span>
+                <span className="text-sm text-[var(--gf-text-soft)]">onwards</span>
+              </p>
+              <ul className="mt-8 space-y-3 flex-1">
                 {p.includes.map((inc) => (
-                  <li key={inc} className="flex items-start gap-3 text-sm font-light">
+                  <li key={inc} className="flex items-start gap-3 text-base">
                     <Check
                       size={16}
-                      className={`mt-1 ${p.featured ? "text-white" : "text-[var(--gf-accent)]"}`}
+                      aria-hidden="true"
+                      className="mt-1 flex-shrink-0 text-[var(--gf-accent-text)]"
                     />
                     <span>{inc}</span>
                   </li>
                 ))}
               </ul>
-              <a
-                href="#contact"
+              <Link
+                to="#contact"
+                aria-label={`Enquire about ${p.name}`}
                 data-testid={`pricing-cta-${i}`}
-                className={`mt-10 inline-flex items-center justify-center gap-2 px-6 py-3 text-[11px] uppercase tracking-[0.2em] transition-all ${
-        p.featured
-            ? "bg-white text-[var(--gf-accent)] hover:bg-white/90 font-semibold"
-                    : "border border-[var(--gf-border)] text-[var(--gf-text)] hover:border-[var(--gf-accent)] hover:text-[var(--gf-accent)]"
-    } `}
+                className={`mt-10 ${p.featured ? "gf-btn-primary" : "gf-btn-secondary"}`}
               >
                 Enquire
-              </a>
+              </Link>
             </div>
           ))}
         </div>
