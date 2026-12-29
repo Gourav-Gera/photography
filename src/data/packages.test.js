@@ -22,6 +22,14 @@ test("every package has a price for photos, with video, and with video and album
   }
 });
 
+test("wedding packages with video include the complete wedding video", () => {
+  for (const id of ["signature", "odyssey"]) {
+    const [photos, video] = getPackage(id).options;
+    assert.ok(video.includes.includes("Complete wedding video"), id);
+    assert.ok(!photos.includes.includes("Complete wedding video"), id);
+  }
+});
+
 test("each level costs more than the one before it", () => {
   for (const { id, options } of packages) {
     const [photos, video, album] = options.map((o) => toNumber(o.price));

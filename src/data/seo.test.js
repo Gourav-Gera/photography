@@ -52,7 +52,7 @@ test("structured data lists the local towns and the places we travel to", () => 
   assert.equal(listed.length, services.length + 1);
   for (const { areaServed } of listed) {
     const names = areaServed.map((a) => a.name);
-    for (const place of ["Ladwa", "Delhi", "Jaipur", "Himachal Pradesh", "Punjab"]) {
+    for (const place of ["Ladwa", "Delhi", "Rajasthan","Himachal Pradesh", "Punjab"]) {
       assert.ok(names.includes(place), place);
     }
     assert.equal(areaServed.find((a) => a.name === "Punjab")["@type"], "State");

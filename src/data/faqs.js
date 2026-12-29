@@ -25,7 +25,7 @@ export const faqs = [
   },
   {
     q: "Do you provide video and albums as well as photos?",
-    a: "Yes. Every package can be booked as photos only, photos with video, or photos with video and a printed album.",
+    a: "Yes. Every package can be booked as photos only, photos with video, or photos with video and a printed album. Wedding packages with video include the complete wedding video as well as a short film.",
   },
   {
     q: "Can I book haldi, mehndi and the wedding together?",

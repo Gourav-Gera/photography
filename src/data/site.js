@@ -37,7 +37,7 @@ export const site = {
   // Farther places the team travels to. `type` is the schema.org place type.
   travelAreas: [
     { name: "Delhi", type: "City" },
-    { name: "Jaipur", type: "City" },
+    { name: "Rajasthan", type: "State" },
     { name: "Himachal Pradesh", type: "State" },
     { name: "Punjab", type: "State" },
   ],

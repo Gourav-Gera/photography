@@ -13,7 +13,7 @@ export const packages = [
     tagline: "Roka · Birthday · Small Function",
     options: withLevels(
       {
-        price: "₹15,000",
+        price: "₹12,000",
         includes: [
           "1 Photographer · 4 hours",
           "200+ edited photographs",
@@ -21,8 +21,8 @@ export const packages = [
           "Online private gallery",
         ],
       },
-      { price: "₹22,000", includes: ["1 Videographer", "Edited video of your function"] },
-      { price: "₹28,000", includes: ["Printed photo album"] }
+      { price: "₹18,000", includes: ["1 Videographer", "Edited video of your function"] },
+      { price: "₹24,000",includes: ["Printed photo album"] }
     ),
   },
   {
@@ -32,11 +32,14 @@ export const packages = [
     tagline: "Wedding · Pre-Wedding",
     options: withLevels(
       {
-        price: "₹32,000",
+        price: "₹28,000",
         includes: ["2 Photographers", "Full-day coverage", "500+ edited photographs"],
       },
-      { price: "₹48,000", includes: ["1 Cinematographer", "3–5 min cinematic film"] },
-      { price: "₹55,000", includes: ["Private hand-bound album (60 pgs)"] }
+      {
+        price: "₹42,000",
+        includes: ["1 Cinematographer", "Complete wedding video", "3–5 min cinematic film"],
+      },
+      { price: "₹50,000",includes: ["Private hand-bound album (60 pgs)"] }
     ),
   },
   {
@@ -45,14 +48,18 @@ export const packages = [
     tagline: "Destination · Multi-day",
     options: withLevels(
       {
-        price: "₹75,000",
+        price: "₹40,000",
         includes: ["Up to 3 days coverage", "800+ edited photographs"],
       },
       {
-        price: "₹1,10,000",
-        includes: ["4-person crew + drone pilot", "7–10 min feature film + teaser"],
+        price: "₹75,000",
+        includes: [
+          "4-person crew + drone pilot",
+          "Complete wedding video",
+          "7–10 min feature film + teaser",
+        ],
       },
-      { price: "₹1,25,000", includes: ["Two premium albums + USB keepsake"] }
+      { price: "₹90,000",includes: ["Two premium albums + USB keepsake"] }
     ),
   },
 ];
