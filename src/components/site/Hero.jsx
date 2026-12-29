@@ -16,6 +16,8 @@ export default function Hero() {
       <div className="absolute inset-x-0 top-0 h-[68%] lg:h-full lg:left-[38%]">
         <Photo
           photo={photos.wedding}
+          crop="responsive"
+          sizes="125vw"
           eager
           className="w-full h-full object-cover"
           data-testid="hero-image"

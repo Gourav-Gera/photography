@@ -36,8 +36,10 @@ function ServicePage({ service }) {
           <div className="absolute inset-0 lg:left-[42%]">
             <Photo
               photo={cover}
+              crop="responsive"
+              sizes="100vw"
               eager
-              className="w-full h-full object-cover object-[50%_35%]"
+              className="w-full h-full object-cover"
             />
             <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/80 to-transparent" />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/40 to-transparent lg:bg-gradient-to-r lg:via-[#0d0d0d]/10" />
@@ -101,6 +103,8 @@ function ServicePage({ service }) {
               <Photo
                 key={photo.src}
                 photo={photo}
+                crop="full"
+                sizes="(min-width: 768px) 67vw, 134vw"
                 className={`w-full object-cover ${
                   // An odd last photo fills the row instead of leaving a gap
                   i === gallery.length - 1 && gallery.length % 2 === 1

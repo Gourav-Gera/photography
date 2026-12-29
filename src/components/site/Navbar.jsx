@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Menu, X, Sun, Moon } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 
 const links = [
@@ -128,38 +127,33 @@ export default function Navbar({ solid = false }) {
         </div>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            id="mobile-menu"
-            aria-label="Main"
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            className="lg:hidden bg-[var(--gf-bg)] border-t border-[var(--gf-border)] flex flex-col px-6 py-4"
-          >
-            {links.map((l) => (
-              <Link
-                key={l.label}
-                to={l.to}
-                onClick={() => setOpen(false)}
-                data-testid={`mobile-nav-${l.label.toLowerCase()}`}
-                className="py-3 text-sm font-normal uppercase tracking-[0.18em] text-[var(--gf-text)]"
-              >
-                {l.label}
-              </Link>
-            ))}
+      {open && (
+        <nav
+          id="mobile-menu"
+          aria-label="Main"
+          className="gf-fade lg:hidden bg-[var(--gf-bg)] border-t border-[var(--gf-border)] flex flex-col px-6 py-4"
+        >
+          {links.map((l) => (
             <Link
-              to="#contact"
+              key={l.label}
+              to={l.to}
               onClick={() => setOpen(false)}
-              data-testid="mobile-book-cta"
-              className="gf-btn-primary my-3"
+              data-testid={`mobile-nav-${l.label.toLowerCase()}`}
+              className="py-3 text-sm font-normal uppercase tracking-[0.18em] text-[var(--gf-text)]"
             >
-              Book a Shoot
+              {l.label}
             </Link>
-          </motion.nav>
-        )}
-      </AnimatePresence>
+          ))}
+          <Link
+            to="#contact"
+            onClick={() => setOpen(false)}
+            data-testid="mobile-book-cta"
+            className="gf-btn-primary my-3"
+          >
+            Book a Shoot
+          </Link>
+        </nav>
+      )}
     </header>
   );
 }

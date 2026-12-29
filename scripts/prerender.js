@@ -13,7 +13,37 @@ const { headTags, notFoundSeo, pages, render, site } = await import(
   pathToFileURL(path.join(ssrDir, "entry-server.js")).href
 );
 
-const template = await readFile(path.join(dist, "index.html"), "utf8");
+// The stylesheet is small, so it goes inside each page: the browser can draw the
+// page without waiting for a second file. The two fonts used at the top of every
+// page are preloaded for the same reason.
+const inlineStyles = async (html) => {
+  const link = html.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+  if (!link) throw new Error("index.html has no stylesheet to inline");
+  const css = await readFile(path.join(dist, link[1]), "utf8");
+  const preloads = ["outfit-latin-wght-normal", "cormorant-garamond-latin-300-normal"].map((name) => {
+    const font = css.match(new RegExp(`/assets/${name}-[\\w-]+\\.woff2`));
+    if (!font) throw new Error(`Font ${name} is missing from the stylesheet`);
+    return `<link rel="preload" as="font" type="font/woff2" href="${font[0]}" crossorigin />`;
+  });
+  return html.replace(link[0], () => `${preloads.join("\n    ")}\n    <style>${css}</style>`);
+};
+
+// The pages are readable without JavaScript, so it is fetched once the first
+// screen has loaded instead of competing with the main photo on slow phones.
+// Two animation frames after "load", that screen has been painted.
+const deferScript = (html) => {
+  const tag = html.match(/<script type="module"[^>]*src="(\/assets\/[^"]+\.js)"[^>]*><\/script>/);
+  if (!tag) throw new Error("index.html has no script to defer");
+  return html.replace(
+    tag[0],
+    () =>
+      `<script>addEventListener("load",()=>requestAnimationFrame(()=>requestAnimationFrame(()=>import("${tag[1]}"))))</script>`
+  );
+};
+
+const template = deferScript(
+  await inlineStyles(await readFile(path.join(dist, "index.html"), "utf8"))
+);
 const headSlot = /<!--seo-->[\s\S]*?<!--\/seo-->/;
 const rootSlot = '<div id="root"></div>';
 

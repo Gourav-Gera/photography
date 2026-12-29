@@ -1,3 +1,5 @@
+@import "./fonts.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -144,16 +146,27 @@ html {
     outline-offset: 3px;
 }
 
-/* Entrance animation that needs no JavaScript, so prerendered text always shows */
+/* Entrance animation for the hero. It only moves the text and never hides it,
+   because hidden text delays the first paint that PageSpeed measures. */
 @keyframes gf-rise {
     from {
-        opacity: 0;
         transform: translateY(18px);
     }
 }
 
 .gf-rise {
     animation: gf-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* For things that appear after a click: the phone menu and filtered photos */
+@keyframes gf-fade {
+    from {
+        opacity: 0;
+    }
+}
+
+.gf-fade {
+    animation: gf-fade 0.4s ease backwards;
 }
 
 /* Grain overlay (subtle) */

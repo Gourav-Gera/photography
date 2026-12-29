@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { headTags, pages } from "./seo.js";
 import { photos } from "./photos.js";
 import { services } from "./services.js";
@@ -27,10 +28,20 @@ test("every page has one canonical link to its own address", () => {
   }
 });
 
-test("photos are our own work and describe themselves", () => {
-  for (const [name, { src, alt }] of Object.entries(photos)) {
-    assert.match(src, /^(\/films\/images\/|https:\/\/i\.ytimg\.com\/vi\/)/, name);
+test("photos are stored on our site and describe themselves", () => {
+  for (const [name, { full, portrait, portraitAvif, alt }] of Object.entries(photos)) {
     assert.ok(alt, `${name} needs alt text`);
+    for (const { src } of [...full, ...portrait, ...portraitAvif]) {
+      assert.match(src, /^\/films\/images\//, name);
+      assert.ok(existsSync(new URL(`../../public${src}`, import.meta.url)), `${src} is missing`);
+    }
+  }
+});
+
+test("every photo has a copy small enough for a phone", () => {
+  for (const [name, { full, portrait }] of Object.entries(photos)) {
+    assert.ok(portrait[0].width <= 360, `${name} portrait`);
+    assert.ok(full[0].width <= 640, `${name} full`);
   }
 });
 

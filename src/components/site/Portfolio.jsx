@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import Photo from "@/components/site/Photo";
 import { photos } from "@/data/photos";
 import { site } from "@/data/site";
@@ -24,6 +23,7 @@ const work = [
 
 export default function Portfolio() {
   const [filter, setFilter] = useState("All");
+  const [touched, setTouched] = useState(false);
   const items = filter === "All" ? work : work.filter((w) => w.cat === filter);
 
   return (
@@ -63,7 +63,10 @@ export default function Portfolio() {
             <button
               key={c}
               type="button"
-              onClick={() => setFilter(c)}
+              onClick={() => {
+                setFilter(c);
+                setTouched(true);
+              }}
               aria-pressed={filter === c}
               data-testid={`filter-${c.toLowerCase().replace(/[^a-z]+/g, "-")}`}
               className={`relative py-3 text-sm font-normal transition-colors ${
@@ -74,42 +77,38 @@ export default function Portfolio() {
             >
               {c}
               {filter === c && (
-                <motion.span
-                  layoutId="active-underline"
-                  className="absolute -bottom-px inset-x-0 h-[2px] bg-[var(--gf-accent)]"
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                />
+                <span className="absolute -bottom-px inset-x-0 h-[2px] bg-[var(--gf-accent)]" />
               )}
             </button>
           ))}
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {items.map((item, i) => (
-              <motion.figure
-                layout
-                key={item.title}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4 }}
-                className="on-dark group relative overflow-hidden aspect-[3/4]"
-                data-testid={`portfolio-item-${i}`}
-              >
-                <Photo
-                  photo={item.photo}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                />
-                <figcaption className="absolute inset-x-0 bottom-0 p-4 md:p-5 pt-16 bg-gradient-to-t from-black/80 to-transparent text-[var(--gf-text)]">
-                  <span className="block font-display text-xl md:text-2xl leading-tight">
-                    {item.title}
-                  </span>
-                  <span className="text-sm text-[var(--gf-text-soft)]">{item.cat}</span>
-                </figcaption>
-              </motion.figure>
-            ))}
-          </AnimatePresence>
+        {/* The key restarts the fade each time the filter changes */}
+        <div
+          key={filter}
+          className={`grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 md:gap-4 ${
+            touched ? "gf-fade" : ""
+          }`}
+        >
+          {items.map((item, i) => (
+            <figure
+              key={item.title}
+              className="on-dark group relative overflow-hidden aspect-[3/4]"
+              data-testid={`portfolio-item-${i}`}
+            >
+              <Photo
+                photo={item.photo}
+                sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, calc(50vw - 30px)"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 md:p-5 pt-16 bg-gradient-to-t from-black/80 to-transparent text-[var(--gf-text)]">
+                <span className="block font-display text-xl md:text-2xl leading-tight">
+                  {item.title}
+                </span>
+                <span className="text-sm text-[var(--gf-text-soft)]">{item.cat}</span>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

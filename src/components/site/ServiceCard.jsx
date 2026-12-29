@@ -12,6 +12,7 @@ export default function ServiceCard({ service, ...props }) {
       <Photo
         photo={service.images[0]}
         alt=""
+        sizes="(min-width: 1024px) 33vw, calc(50vw - 30px)"
         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />

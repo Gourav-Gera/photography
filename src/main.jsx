@@ -14,8 +14,11 @@ const app = (
 )
 
 // Production pages arrive prerendered (scripts/prerender.js); dev starts empty.
+// As a transition, React starts up in small steps and never blocks a tap.
 if (root.hasChildNodes()) {
-  ReactDOM.hydrateRoot(root, app)
+  React.startTransition(() => {
+    ReactDOM.hydrateRoot(root, app)
+  })
 } else {
   ReactDOM.createRoot(root).render(app)
 }

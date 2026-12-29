@@ -14,11 +14,13 @@ export default function About() {
         <div className="lg:col-span-6 relative pb-16 md:pb-20">
           <Photo
             photo={photos.preWedding}
+            sizes="(min-width: 1024px) 40vw, 80vw"
             className="w-4/5 aspect-[4/5] object-cover"
             data-testid="about-image"
           />
           <Photo
             photo={photos.bride}
+            sizes="(min-width: 1024px) 25vw, 50vw"
             className="absolute bottom-0 right-0 w-1/2 aspect-[4/5] object-cover border-8 border-[var(--gf-bg)] transition-colors duration-500"
           />
         </div>

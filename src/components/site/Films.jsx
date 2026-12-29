@@ -65,12 +65,12 @@ export default function Films() {
               <button
                 type="button"
                 onClick={() => setSelected(f)}
-                aria-label={`Play film: ${f.title}`}
                 className="group relative block w-full aspect-[4/5] overflow-hidden text-left grain focus-visible:-outline-offset-4"
               >
                 <Photo
                   photo={f.poster}
                   alt=""
+                  sizes="(min-width: 768px) 33vw, 78vw"
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 <span className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
@@ -79,6 +79,7 @@ export default function Films() {
                 </span>
                 <span className="absolute inset-x-0 bottom-0 p-6 md:p-7">
                   <span className="block font-display text-2xl md:text-3xl text-white leading-tight">
+                    <span className="sr-only">Play film: </span>
                     {f.title}
                   </span>
                   <span className="block mt-1 text-sm text-[var(--gf-text-soft)]">{f.place}</span>

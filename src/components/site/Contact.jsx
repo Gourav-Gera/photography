@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import axios from "axios";
 import { toast } from "sonner";
 import { ArrowRight, Phone, Mail, MapPin, Instagram, MessageCircle } from "lucide-react";
 import { fullAddress, mapsUrl, site, whatsappUrl } from "@/data/site";
@@ -40,13 +39,22 @@ export default function Contact({ defaultEventType = eventTypes[0] }) {
     }
     setLoading(true);
     try {
-      const response = await axios.post(`${API}/inquiries`, form);
-      toast.success(response.data.message || "Thank you — we'll reach out within 24 hours.");
-      setForm(emptyForm(defaultEventType));
+      const response = await fetch(`${API}/inquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+      // The body is not JSON when the server itself is down
+      const data = await response.json().catch(() => ({}));
+      if (response.ok) {
+        toast.success(data.message || "Thank you — we'll reach out within 24 hours.");
+        setForm(emptyForm(defaultEventType));
+      } else {
+        toast.error(data.detail || "Something went wrong. Please WhatsApp us instead.");
+      }
     } catch (err) {
       console.error("Form submission error:", err);
-      const errorMsg = err.response?.data?.detail || "Something went wrong. Please WhatsApp us instead.";
-      toast.error(errorMsg);
+      toast.error("Something went wrong. Please WhatsApp us instead.");
     } finally {
       setLoading(false);
     }
@@ -93,7 +101,10 @@ export default function Contact({ defaultEventType = eventTypes[0] }) {
           </address>
         </div>
 
+        {/* action and method only matter if it is sent before JavaScript has loaded */}
         <form
+          action={`${API}/inquiries`}
+          method="post"
           onSubmit={handleSubmit}
           data-testid="inquiry-form"
           className="lg:col-span-7 bg-[var(--gf-surface)] p-6 md:p-12 transition-colors duration-500"
