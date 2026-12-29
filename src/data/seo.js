@@ -15,6 +15,7 @@ const business = {
   "@type": "LocalBusiness",
   "@id": businessId,
   name: site.name,
+  alternateName: site.alternateNames,
   description:
     "Wedding photography, films, reels and bridal make-up studio in Ladwa, Kurukshetra.",
   url: `${site.url}/`,
@@ -49,13 +50,18 @@ const business = {
 
 export const homeSeo = {
   path: "/",
-  title: "Gera Films | Wedding Photographer in Ladwa, Kurukshetra",
-  description:
-    "Wedding, haldi, mehndi, pre-wedding and birthday photography, films, reels and bridal make-up in Ladwa, Kurukshetra. Call or WhatsApp Gera Films.",
+  title: "Gera Films Ladwa | Wedding Photography Studio, Kurukshetra",
+  description: `${site.name}, also known as ${site.alsoKnownAs}, is a studio in Ladwa, Kurukshetra for wedding, haldi, birthday and pre-wedding photos, films and reels.`,
   images: ownImages(Object.values(photos)),
   jsonLd: [
     business,
-    { "@type": "WebSite", name: site.name, url: `${site.url}/` },
+    {
+      "@type": "WebSite",
+      name: site.name,
+      alternateName: site.alternateNames,
+      url: `${site.url}/`,
+      publisher: { "@id": businessId },
+    },
     {
       "@type": "FAQPage",
       mainEntity: faqs.map(({ q, a }) => ({

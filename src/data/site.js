@@ -2,6 +2,10 @@
 // call/WhatsApp buttons and the SEO tags all read from here.
 export const site = {
   name: "Gera Films",
+  // Names the studio uses on YouTube and on its older films. People still search
+  // for these, so they appear in the page text and in the structured data.
+  alsoKnownAs: "Pankaj Photography",
+  alternateNames: ["Gera Films Ladwa", "Pankaj Photography Ladwa", "Pankaj Gera Photography"],
   url: "https://www.gerafilms.shop",
   phone: "+917206875837",
   phoneDisplay: "+91 72068 75837",

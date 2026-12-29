@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import Photo from "@/components/site/Photo";
 import { photos } from "@/data/photos";
+import { site } from "@/data/site";
 
 export default function About() {
   return (
@@ -44,7 +45,17 @@ export default function About() {
             <p>
               Today we're a tight-knit team of photographers, cinematographers,
               drone pilots and editors, based on Indri Road in Ladwa and working
-              across Kurukshetra district and beyond.
+              across Kurukshetra district and beyond. You may also know us as{" "}
+              {site.alsoKnownAs}, the name on many of our{" "}
+              <a
+                href={site.youtube}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[var(--gf-accent-text)] font-normal underline underline-offset-4"
+              >
+                YouTube films
+              </a>
+              .
             </p>
           </div>
 

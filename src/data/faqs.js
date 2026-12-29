@@ -7,6 +7,10 @@ export const faqs = [
     a: `Our studio is at ${fullAddress}. Call ${site.phoneDisplay} before you visit so someone is there to meet you.`,
   },
   {
+    q: `Are ${site.name} and ${site.alsoKnownAs} the same studio?`,
+    a: `Yes. ${site.name} and ${site.alsoKnownAs}, Ladwa are the same studio. Our YouTube channel is called Pankaj Gera Photography, and many of our films carry that name.`,
+  },
+  {
     q: "Which areas do you cover?",
     a: `We take bookings in and around ${site.areas.slice(0, -1).join(", ")} and ${site.areas.at(-1)}. We can also travel for destination weddings.`,
   },

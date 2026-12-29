@@ -28,6 +28,15 @@ test("every page has one canonical link to its own address", () => {
   }
 });
 
+test("the home page names the studio the way people search for it", () => {
+  const [home] = pages;
+  assert.match(home.title, /Gera Films Ladwa/);
+  assert.match(home.title, /Studio/);
+  assert.match(home.description, /Pankaj Photography/);
+  const business = home.jsonLd.find((item) => item["@type"] === "LocalBusiness");
+  assert.ok(business.alternateName.includes("Pankaj Photography Ladwa"));
+});
+
 test("photos are stored on our site and describe themselves", () => {
   for (const [name, { full, portrait, portraitAvif, alt }] of Object.entries(photos)) {
     assert.ok(alt, `${name} needs alt text`);

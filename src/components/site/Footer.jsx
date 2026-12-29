@@ -31,7 +31,8 @@ export default function Footer() {
             Gera <span className="italic text-[var(--gf-accent)]">Films</span>
           </Link>
           <p className="mt-5 text-[var(--gf-text-soft)] max-w-sm leading-relaxed">
-            Wedding photography, films, reels and bridal make-up from Ladwa,
+            {site.name}, also known as {site.alsoKnownAs}, is a wedding
+            photography, films, reels and bridal make-up studio in Ladwa,
             Kurukshetra. Shooting love stories since {site.founded}.
           </p>
           <div className="flex items-center gap-3 mt-6">
