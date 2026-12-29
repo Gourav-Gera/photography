@@ -45,6 +45,20 @@ test("the home page names the studio the way people search for it", () => {
   assert.ok(business.alternateName.includes("Pankaj Photography Ladwa"));
 });
 
+test("structured data lists the local towns and the places we travel to", () => {
+  const listed = pages
+    .flatMap((p) => p.jsonLd)
+    .filter((item) => ["LocalBusiness", "Service"].includes(item["@type"]));
+  assert.equal(listed.length, services.length + 1);
+  for (const { areaServed } of listed) {
+    const names = areaServed.map((a) => a.name);
+    for (const place of ["Ladwa", "Delhi", "Jaipur", "Himachal Pradesh", "Punjab"]) {
+      assert.ok(names.includes(place), place);
+    }
+    assert.equal(areaServed.find((a) => a.name === "Punjab")["@type"], "State");
+  }
+});
+
 test("photos are stored on our site and describe themselves", () => {
   for (const [name, { full, portrait, portraitAvif, alt }] of Object.entries(photos)) {
     assert.ok(alt, `${name} needs alt text`);

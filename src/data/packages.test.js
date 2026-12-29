@@ -6,20 +6,40 @@ import { faqs } from "./faqs.js";
 const toNumber = (price) => Number(price.replace(/[₹,]/g, ""));
 
 test("every price is a rupee amount in Indian number format", () => {
-  for (const p of packages) {
-    assert.equal(p.price, `₹${toNumber(p.price).toLocaleString("en-IN")}`);
+  for (const { price } of packages.flatMap((p) => p.options)) {
+    assert.equal(price, `₹${toNumber(price).toLocaleString("en-IN")}`);
   }
 });
 
-test("packages are listed from lowest to highest price", () => {
-  const prices = packages.map((p) => toNumber(p.price));
-  assert.deepEqual(prices, [...prices].sort((a, b) => a - b));
+test("every package has a price for photos, with video, and with video and album", () => {
+  for (const { id, options } of packages) {
+    assert.deepEqual(
+      options.map((o) => o.name),
+      ["Photos", "Photos + video", "Photos + video + album"],
+      id
+    );
+    assert.ok(options.every((o) => o.includes.length > 0), id);
+  }
+});
+
+test("each level costs more than the one before it", () => {
+  for (const { id, options } of packages) {
+    const [photos, video, album] = options.map((o) => toNumber(o.price));
+    assert.ok(photos < video && video < album, id);
+  }
+});
+
+test("packages are listed from lowest to highest price at every level", () => {
+  for (const level of [0, 1, 2]) {
+    const prices = packages.map((p) => toNumber(p.options[level].price));
+    assert.deepEqual(prices, [...prices].sort((a, b) => a - b));
+  }
 });
 
 test("the cost FAQ quotes the same starting prices as the packages", () => {
   const { a } = faqs.find((f) => f.q === "How much does a shoot cost?");
-  assert.deepEqual(a.match(/₹[\d,]*\d/g), [
-    getPackage("intimate").price,
-    getPackage("signature").price,
-  ]);
+  assert.deepEqual(
+    a.match(/₹[\d,]*\d/g),
+    ["intimate", "signature"].flatMap((id) => getPackage(id).options.map((o) => o.price))
+  );
 });

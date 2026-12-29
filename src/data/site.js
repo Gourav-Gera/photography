@@ -34,7 +34,20 @@ export const site = {
     "Yamunanagar",
     "Ambala",
   ],
+  // Farther places the team travels to. `type` is the schema.org place type.
+  travelAreas: [
+    { name: "Delhi", type: "City" },
+    { name: "Jaipur", type: "City" },
+    { name: "Himachal Pradesh", type: "State" },
+    { name: "Punjab", type: "State" },
+  ],
 };
+
+// ["A", "B", "C"] -> "A, B and C"
+export const joinNames = (names) =>
+  `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+
+export const travelText = joinNames(site.travelAreas.map((a) => a.name));
 
 const { street, city, district, state, pin } = site.address;
 

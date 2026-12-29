@@ -45,8 +45,8 @@ export default function Hero() {
             className="mt-6 text-[var(--gf-text-soft)] text-base md:text-lg leading-relaxed max-w-md gf-rise [animation-delay:240ms]"
             data-testid="hero-description"
           >
-            Weddings, haldi, mehndi, birthdays, reels and bridal make-up. One
-            local team for every function in your family.
+            Photos, video and albums for weddings, haldi, mehndi and birthdays,
+            plus reels and bridal make-up. One team for every function.
           </p>
 
           {/* Side by side on phones, so both stay above the fixed contact bar */}

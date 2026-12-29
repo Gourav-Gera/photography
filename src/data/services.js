@@ -70,19 +70,19 @@ export const services = [
   },
   {
     id: "cinematic-films",
-    title: "Cinematic Films",
-    eventType: "Cinematic Shoot",
+    title: "Video & Cinematic Films",
+    eventType: "Video / Cinematic Shoot",
     short: "Your wedding, edited like a feature.",
-    desc: "Long-form wedding films edited like a feature: rhythm, score, soul. We capture sound, movement and the voices that matter.",
-    covers: ["Wedding highlight film", "Full-length wedding film", "Teaser for social media", "Colour grading", "Music and sound edit", "Drone shots on request"],
+    desc: "Video for weddings and every family function, from a short highlight to a full-length film. We capture sound, movement and the voices that matter.",
+    covers: ["Wedding highlight film", "Full-length wedding film", "Video of family functions", "Teaser for social media", "Music and sound edit", "Drone shots on request"],
     tips: [
       "Decide early between a short highlight, a full-length film or both, because it changes the crew we bring.",
       "Tell us about speeches, letters or surprise dances, so we can record the sound properly.",
       "Share songs you love, and any you do not want in the film.",
     ],
     images: [photos.engagement, photos.veil, photos.brideRed],
-    seoTitle: "Cinematic Wedding Films in Ladwa, Kurukshetra",
-    seoDesc: "Cinematic wedding videography in Ladwa and Kurukshetra. Teasers, highlight films and full wedding films shot and edited by Gera Films.",
+    seoTitle: "Wedding Videographer in Ladwa, Kurukshetra",
+    seoDesc: "Wedding videography and cinematic films in Ladwa and Kurukshetra. Teasers, highlight films and full wedding videos shot and edited by Gera Films.",
   },
   {
     id: "birthdays-functions",
@@ -137,7 +137,7 @@ export const services = [
     title: "Destination Weddings",
     eventType: "Destination Wedding",
     short: "We travel with your story.",
-    desc: "Goa, Udaipur, Jaipur or abroad: we travel with your story. One team for every function of a multi-day wedding.",
+    desc: "Delhi, Jaipur, Himachal, Punjab or farther: we travel with your story. One team for every function of a multi-day wedding.",
     covers: ["Multi-day coverage", "Photo and film crew", "Drone coverage", "Welcome and sangeet nights", "Couple portraits on location", "Albums and feature film"],
     tips: [
       "Book the team as soon as the venue is fixed, because travel and stay need to be arranged too.",
@@ -146,7 +146,7 @@ export const services = [
     ],
     images: [photos.rishikesh, photos.preWedding, photos.wedding],
     seoTitle: "Destination Wedding Photographer, Kurukshetra",
-    seoDesc: "Destination wedding photography and films by Gera Films, Ladwa. One team that travels with you for multi-day weddings in Goa, Udaipur, Jaipur or beyond.",
+    seoDesc: "Destination wedding photography and video by Gera Films, Ladwa. One team for multi-day weddings in Delhi, Jaipur, Himachal, Punjab and beyond.",
   },
 ];
 

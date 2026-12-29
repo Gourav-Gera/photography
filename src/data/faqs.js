@@ -1,5 +1,10 @@
 import { getPackage } from "./packages.js";
-import { site, fullAddress } from "./site.js";
+import { fullAddress, joinNames, site, travelText } from "./site.js";
+
+const prices = (id) => {
+  const [photos, video, album] = getPackage(id).options.map((o) => o.price);
+  return `${photos} for photos, ${video} with video and ${album} with video and album`;
+};
 
 export const faqs = [
   {
@@ -12,7 +17,15 @@ export const faqs = [
   },
   {
     q: "Which areas do you cover?",
-    a: `We take bookings in and around ${site.areas.slice(0, -1).join(", ")} and ${site.areas.at(-1)}. We can also travel for destination weddings.`,
+    a: `We take bookings in and around ${joinNames(site.areas)}. We also travel to ${travelText}, and to other places if you ask us.`,
+  },
+  {
+    q: "Does the price change with the location?",
+    a: "Yes. The quote depends on where your functions are. Send us the city, the venue and your dates, and we will tell you the full price before you book.",
+  },
+  {
+    q: "Do you provide video and albums as well as photos?",
+    a: "Yes. Every package can be booked as photos only, photos with video, or photos with video and a printed album.",
   },
   {
     q: "Can I book haldi, mehndi and the wedding together?",
@@ -20,7 +33,7 @@ export const faqs = [
   },
   {
     q: "How much does a shoot cost?",
-    a: `Small functions start from ${getPackage("intimate").price} and wedding packages from ${getPackage("signature").price}. The final price depends on the number of days, team size and what you want delivered.`,
+    a: `Small functions start from ${prices("intimate")}. Weddings start from ${prices("signature")}. The final price depends on the location, the number of days, the team size and what you want delivered.`,
   },
   {
     q: "Do you shoot only reels, without a full package?",

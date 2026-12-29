@@ -207,7 +207,7 @@ export default function Contact({ defaultEventType = eventTypes[0] }) {
                 rows={4}
                 maxLength={2000}
                 className="gf-input resize-none"
-                placeholder="Venue, number of days, anything special..."
+                placeholder="City and venue, number of days, photos, video or album..."
                 data-testid="input-message"
               />
             </Field>

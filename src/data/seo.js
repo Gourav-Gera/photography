@@ -17,13 +17,13 @@ const business = {
   name: site.name,
   alternateName: site.alternateNames,
   description:
-    "Wedding photography, films, reels and bridal make-up studio in Ladwa, Kurukshetra.",
+    "Wedding photography, video, albums, reels and bridal make-up studio in Ladwa, Kurukshetra.",
   url: `${site.url}/`,
   image: ogImage,
   telephone: site.phone,
   email: site.email,
   foundingDate: site.founded,
-  priceRange: `From ${packages[0].price}`,
+  priceRange: `From ${packages[0].options[0].price}`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
@@ -32,7 +32,10 @@ const business = {
     postalCode: site.address.pin,
     addressCountry: "IN",
   },
-  areaServed: site.areas.map((name) => ({ "@type": "City", name })),
+  areaServed: [
+    ...site.areas.map((name) => ({ "@type": "City", name })),
+    ...site.travelAreas.map(({ name, type }) => ({ "@type": type, name })),
+  ],
   sameAs: [site.instagram, site.youtube],
   hasOfferCatalog: {
     "@type": "OfferCatalog",

@@ -14,7 +14,7 @@ import { filmsFor } from "@/data/films";
 import { withCaptions } from "@/data/gallery";
 import { getService, services } from "@/data/services";
 import { serviceSeo } from "@/data/seo";
-import { site, whatsappUrl } from "@/data/site";
+import { site, travelText, whatsappUrl } from "@/data/site";
 import { useSeo } from "@/lib/useSeo";
 
 export default function ServiceDetail() {
@@ -176,8 +176,11 @@ function ServicePage({ service }) {
               to="/#pricing"
               className="text-[var(--gf-accent-text)] font-normal underline underline-offset-4"
             >
-              See our photography packages and prices
+              See our photo, video and album prices
             </Link>
+          </p>
+          <p className="mt-3 text-[var(--gf-text-soft)]">
+            We also travel to {travelText}. The quote depends on your location.
           </p>
         </section>
 
