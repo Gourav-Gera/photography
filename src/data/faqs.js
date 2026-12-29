@@ -1,3 +1,4 @@
+import { getPackage } from "./packages.js";
 import { site, fullAddress } from "./site.js";
 
 export const faqs = [
@@ -15,7 +16,7 @@ export const faqs = [
   },
   {
     q: "How much does a shoot cost?",
-    a: "Small functions start from ₹35,000 and wedding packages from ₹1,20,000. The final price depends on the number of days, team size and what you want delivered.",
+    a: `Small functions start from ${getPackage("intimate").price} and wedding packages from ${getPackage("signature").price}. The final price depends on the number of days, team size and what you want delivered.`,
   },
   {
     q: "Do you shoot only reels, without a full package?",

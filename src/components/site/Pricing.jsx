@@ -1,45 +1,7 @@
 import React from "react";
 import { Check } from "lucide-react";
 import { Link } from "react-router-dom";
-
-const packages = [
-  {
-    name: "The Intimate",
-    tagline: "Roka · Birthday · Small Function",
-    price: "₹35,000",
-    includes: [
-      "1 Photographer · 4 hours",
-      "200+ edited photographs",
-      "30-second highlight reel",
-      "Online private gallery",
-    ],
-  },
-  {
-    name: "The Signature",
-    featured: true,
-    tagline: "Wedding · Pre-Wedding",
-    price: "₹1,20,000",
-    includes: [
-      "2 Photographers + 1 Cinematographer",
-      "Full-day coverage",
-      "500+ edited photographs",
-      "3–5 min cinematic film",
-      "Private hand-bound album (60 pgs)",
-    ],
-  },
-  {
-    name: "The Odyssey",
-    tagline: "Destination · Multi-day",
-    price: "₹2,85,000",
-    includes: [
-      "4-person crew + drone pilot",
-      "Up to 3 days coverage",
-      "800+ edited photographs",
-      "7–10 min feature film + teaser",
-      "Two premium albums + USB keepsake",
-    ],
-  },
-];
+import { packages } from "../../data/packages.js";
 
 export default function Pricing() {
   return (
