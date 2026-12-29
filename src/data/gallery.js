@@ -38,3 +38,14 @@ export const gallery = [
   { cat: "Birthdays & Family", photo: photos.firstBirthday, title: "First year" },
   { cat: "Engagement", photo: photos.engagementBride, title: "Emeralds and a smile" },
 ];
+
+// The photos of a service page with the captions the photo viewer shows.
+export const withCaptions = (list, service) =>
+  list.map(
+    (photo) =>
+      gallery.find((item) => item.photo.src === photo.src) ?? {
+        photo,
+        title: service.title,
+        cat: "Gera Films",
+      }
+  );

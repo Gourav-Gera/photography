@@ -27,7 +27,7 @@ export default function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/70 to-transparent lg:bg-gradient-to-r lg:via-[#0d0d0d]/20" />
       </div>
 
-      <div className="relative w-full max-w-[1440px] mx-auto px-6 md:px-12 pt-[42svh] pb-28 lg:pt-32 lg:pb-20">
+      <div className="relative w-full max-w-[1440px] mx-auto px-6 md:px-12 pt-[36svh] pb-28 lg:pt-32 lg:pb-20">
         <div className="max-w-2xl">
           <p className="overline gf-rise" data-testid="hero-overline">
             Love stories, told in light and frame
@@ -49,11 +49,20 @@ export default function Hero() {
             local team for every function in your family.
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 gf-rise [animation-delay:360ms]">
-            <Link to="#contact" className="gf-btn-primary" data-testid="hero-book-btn">
+          {/* Side by side on phones, so both stay above the fixed contact bar */}
+          <div className="mt-8 flex flex-wrap items-center gap-3 sm:gap-4 gf-rise [animation-delay:360ms]">
+            <Link
+              to="#contact"
+              className="gf-btn-primary max-sm:flex-1 max-sm:!px-3 max-sm:!tracking-[0.1em] whitespace-nowrap"
+              data-testid="hero-book-btn"
+            >
               Book a Shoot <ArrowRight size={14} />
             </Link>
-            <Link to="#portfolio" className="gf-btn-secondary" data-testid="hero-portfolio-btn">
+            <Link
+              to="#portfolio"
+              className="gf-btn-secondary max-sm:flex-1 max-sm:!px-3 max-sm:!tracking-[0.1em] whitespace-nowrap"
+              data-testid="hero-portfolio-btn"
+            >
               View Portfolio
             </Link>
           </div>

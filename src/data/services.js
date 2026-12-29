@@ -112,7 +112,7 @@ export const services = [
       "Tell us about allergies or sensitive skin before the day, and ask for a patch test.",
       "Leave extra time between make-up and your entry, so there is no rush for bridal portraits.",
     ],
-    images: [photos.brideReady, photos.brideRed, photos.engagementBride],
+    images: [photos.brideReady, photos.brideRed, photos.reelEngagement],
     seoTitle: "Bridal Makeup & Parlour in Ladwa, Kurukshetra",
     seoDesc: "Bridal make-up and parlour services in Ladwa, Kurukshetra, booked together with your wedding shoot. Contact Gera Films for dates and prices.",
   },

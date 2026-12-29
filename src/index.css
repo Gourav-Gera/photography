@@ -275,3 +275,9 @@ html {
     /* Tailwind has its own "overline" utility that draws a line above text */
     text-decoration: none;
 }
+
+@media (max-width: 767px) {
+    .overline {
+        letter-spacing: 0.18em;
+    }
+}

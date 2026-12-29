@@ -1,4 +1,4 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { ArrowRight, Check, MessageCircle } from "lucide-react";
 import Navbar from "@/components/site/Navbar";
@@ -6,10 +6,12 @@ import Footer from "@/components/site/Footer";
 import Contact from "@/components/site/Contact";
 import FloatingCTA from "@/components/site/FloatingCTA";
 import Photo from "@/components/site/Photo";
+import PhotoViewer from "@/components/site/PhotoViewer";
 import ServiceCard from "@/components/site/ServiceCard";
 import FilmGrid from "@/components/site/FilmGrid";
 import NotFound from "@/pages/NotFound";
 import { filmsFor } from "@/data/films";
+import { withCaptions } from "@/data/gallery";
 import { getService, services } from "@/data/services";
 import { serviceSeo } from "@/data/seo";
 import { site, whatsappUrl } from "@/data/site";
@@ -26,7 +28,9 @@ export default function ServiceDetail() {
 function ServicePage({ service }) {
   useSeo(useMemo(() => serviceSeo(service), [service]));
 
-  const [cover, ...gallery] = service.images;
+  const [viewing, setViewing] = useState(null);
+  const [cover, ...rest] = service.images;
+  const gallery = withCaptions(rest, service);
   const films = filmsFor(service.id);
   const index = services.indexOf(service);
   const related = [1, 2, 3].map((n) => services[(index + n) % services.length]);
@@ -102,21 +106,39 @@ function ServicePage({ service }) {
             aria-label={`${service.title} photos`}
             className="pb-20 md:pb-28 max-w-[1440px] mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-4 md:gap-5"
           >
-            {gallery.map((photo, i) => (
-              <Photo
-                key={photo.src}
-                photo={photo}
-                crop="full"
-                sizes="(min-width: 768px) 67vw, 134vw"
-                className={`w-full object-cover ${
-                  // An odd last photo fills the row instead of leaving a gap
-                  i === gallery.length - 1 && gallery.length % 2 === 1
-                    ? "md:col-span-2 aspect-[4/3] md:aspect-[2/1]"
-                    : "aspect-[4/3]"
-                }`}
-              />
-            ))}
+            {gallery.map(({ photo }, i) => {
+              // An odd last photo fills the row instead of leaving a gap
+              const wide = i === gallery.length - 1 && gallery.length % 2 === 1;
+              return (
+                <button
+                  key={photo.src}
+                  type="button"
+                  onClick={() => setViewing(i)}
+                  data-testid={`service-photo-${i}`}
+                  className={`group block w-full overflow-hidden bg-black focus-visible:-outline-offset-4 aspect-[4/3] ${
+                    wide ? "md:col-span-2 md:aspect-[2/1]" : ""
+                  }`}
+                >
+                  <span className="sr-only">View photo: </span>
+                  {/* The 4:3 box crops the sides, so the photo is drawn a third wider */}
+                  <Photo
+                    photo={photo}
+                    crop="full"
+                    sizes={`(min-width: 768px) ${wide ? "100vw" : "67vw"}, calc(134vw - 64px)`}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                </button>
+              );
+            })}
           </section>
+        )}
+        {viewing !== null && (
+          <PhotoViewer
+            items={gallery}
+            index={viewing}
+            onChange={setViewing}
+            onClose={() => setViewing(null)}
+          />
         )}
 
         {films.length > 0 && (

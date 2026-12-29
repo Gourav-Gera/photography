@@ -26,7 +26,7 @@ export default function Footer() {
       className="on-dark bg-black text-[var(--gf-text)] pt-16 md:pt-20 pb-28 lg:pb-10"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-12 gap-10 md:gap-12">
-        <div className="col-span-2 md:col-span-4">
+        <div className="col-span-2 md:col-span-12 lg:col-span-3">
           <Link to="/" className="inline-flex items-baseline gap-2 font-display text-3xl">
             Gera <span className="italic text-[var(--gf-accent)]">Films</span>
           </Link>
@@ -59,7 +59,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Services" className="md:col-span-3">
+        <nav aria-label="Services" className="md:col-span-4 lg:col-span-3">
           <h2 className={heading}>Services</h2>
           <ul className="mt-4 space-y-1">
             {services.map((s) => (
@@ -72,7 +72,7 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <nav aria-label="Explore" className="md:col-span-2">
+        <nav aria-label="Explore" className="md:col-span-3 lg:col-span-2">
           <h2 className={heading}>Explore</h2>
           <ul className="mt-4 space-y-1">
             {explore.map((l) => (
@@ -89,7 +89,7 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div className="col-span-2 md:col-span-3">
+        <div className="col-span-2 md:col-span-5 lg:col-span-4">
           <h2 className={heading}>Studio</h2>
           <address className="mt-4 space-y-2 not-italic">
             <a href={`tel:${site.phone}`} className={`${link} !flex items-start gap-3`}>
@@ -116,6 +116,13 @@ export default function Footer() {
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
+          <Link
+            to="/privacy"
+            data-testid="footer-privacy"
+            className="self-start py-1 underline underline-offset-4 hover:text-[var(--gf-accent-text)] transition-colors"
+          >
+            Privacy policy
+          </Link>
         </div>
       </div>
     </footer>

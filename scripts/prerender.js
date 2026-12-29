@@ -31,14 +31,32 @@ const inlineStyles = async (html) => {
 // The pages are readable without JavaScript, so it is fetched once the first
 // screen has loaded instead of competing with the main photo on slow phones.
 // Two animation frames after "load", that screen has been painted.
+// A button tapped before that starts the script at once, and the tap is repeated
+// when React is ready ("app-ready" comes from src/App.jsx). Links work without it.
+const earlyScript = (src) => `(() => {
+  let loading, tapped;
+  const onTap = (e) => {
+    const button = e.target.closest("button");
+    if (!button) return;
+    e.preventDefault();
+    e.stopPropagation();
+    tapped = button;
+    start();
+  };
+  const stop = () => document.removeEventListener("click", onTap, true);
+  const start = () => (loading ??= import("${src}").catch(stop));
+  document.addEventListener("click", onTap, true);
+  addEventListener("app-ready", () => {
+    stop();
+    if (tapped?.isConnected) tapped.click();
+  }, { once: true });
+  addEventListener("load", () => requestAnimationFrame(() => requestAnimationFrame(start)));
+})()`;
+
 const deferScript = (html) => {
   const tag = html.match(/<script type="module"[^>]*src="(\/assets\/[^"]+\.js)"[^>]*><\/script>/);
   if (!tag) throw new Error("index.html has no script to defer");
-  return html.replace(
-    tag[0],
-    () =>
-      `<script>addEventListener("load",()=>requestAnimationFrame(()=>requestAnimationFrame(()=>import("${tag[1]}"))))</script>`
-  );
+  return html.replace(tag[0], () => `<script>${earlyScript(tag[1])}</script>`);
 };
 
 const template = deferScript(

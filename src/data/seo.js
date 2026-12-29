@@ -78,6 +78,8 @@ export const serviceSeo = (service) => ({
   title: `${service.seoTitle} | ${site.name}`,
   description: service.seoDesc,
   images: ownImages(service.images),
+  // Made from the cover photo by scripts/share-images.js
+  shareImage: `${site.url}/og/${service.id}.jpg`,
   jsonLd: [
     {
       "@type": "Service",
@@ -112,7 +114,15 @@ export const notFoundSeo = {
   jsonLd: [],
 };
 
-export const pages = [homeSeo, ...services.map(serviceSeo)];
+export const privacySeo = {
+  path: "/privacy",
+  title: `Privacy Policy | ${site.name}`,
+  description: `How ${site.name}, Ladwa uses the name, phone number and event details you share in the enquiry form, and how to have them deleted.`,
+  images: [],
+  jsonLd: [],
+};
+
+export const pages = [homeSeo, ...services.map(serviceSeo), privacySeo];
 
 const escapeHtml = (value) =>
   value
@@ -123,7 +133,7 @@ const escapeHtml = (value) =>
 
 // Head markup for one page. `data-seo` marks the tags useSeo() swaps when the
 // visitor moves between pages in the browser.
-export function headTags({ path, title, description, noindex, jsonLd }) {
+export function headTags({ path, title, description, noindex, jsonLd, shareImage = ogImage }) {
   const meta = (attr, key, content) =>
     `<meta data-seo ${attr}="${key}" content="${escapeHtml(content)}" />`;
   const url = path && site.url + path;
@@ -139,7 +149,7 @@ export function headTags({ path, title, description, noindex, jsonLd }) {
     meta("property", "og:locale", "en_IN"),
     meta("property", "og:title", title),
     meta("property", "og:description", description),
-    meta("property", "og:image", ogImage),
+    meta("property", "og:image", shareImage),
     meta("property", "og:image:width", "1200"),
     meta("property", "og:image:height", "630"),
     meta("name", "twitter:card", "summary_large_image"),

@@ -1,8 +1,10 @@
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { ArrowRight, Phone, Mail, MapPin, Instagram, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
 import { fullAddress, mapsUrl, site, whatsappUrl } from "@/data/site";
 import { eventTypes } from "@/data/services";
+import { PHONE_ERROR, isValidPhone, todayInIndia } from "../../../lib/inquiryRules.js";
 
 const API = "/api";
 
@@ -27,6 +29,24 @@ const emptyForm = (eventType) => ({
 export default function Contact({ defaultEventType = eventTypes[0] }) {
   const [form, setForm] = useState(() => emptyForm(defaultEventType));
   const [loading, setLoading] = useState(false);
+  const [today, setToday] = useState();
+  const formRef = useRef(null);
+  const phoneRef = useRef(null);
+
+  // Keeps anything typed or autofilled before React started. The date is set
+  // here because the page itself was built on an earlier day.
+  useEffect(() => {
+    const typed = Object.fromEntries(new FormData(formRef.current));
+    setForm((f) => ({ ...f, ...typed }));
+    setToday(todayInIndia());
+  }, []);
+
+  // Shows our message in the browser's own error bubble next to the field
+  useEffect(() => {
+    phoneRef.current.setCustomValidity(
+      form.phone && !isValidPhone(form.phone.trim()) ? PHONE_ERROR : ""
+    );
+  }, [form.phone]);
 
   const handleChange = (e) =>
     setForm((f) => ({ ...f, [e.target.name]: e.target.value }));
@@ -103,6 +123,7 @@ export default function Contact({ defaultEventType = eventTypes[0] }) {
 
         {/* action and method only matter if it is sent before JavaScript has loaded */}
         <form
+          ref={formRef}
           action={`${API}/inquiries`}
           method="post"
           onSubmit={handleSubmit}
@@ -127,6 +148,7 @@ export default function Contact({ defaultEventType = eventTypes[0] }) {
             </Field>
             <Field label="Phone" required>
               <input
+                ref={phoneRef}
                 name="phone"
                 type="tel"
                 value={form.phone}
@@ -155,6 +177,7 @@ export default function Contact({ defaultEventType = eventTypes[0] }) {
               <input
                 name="event_date"
                 type="date"
+                min={today}
                 value={form.event_date}
                 onChange={handleChange}
                 className="gf-input"
@@ -209,6 +232,17 @@ export default function Contact({ defaultEventType = eventTypes[0] }) {
           >
             {loading ? "Sending…" : "Send Inquiry"} <ArrowRight size={14} />
           </button>
+          <p className="mt-5 text-sm text-[var(--gf-text-soft)]">
+            We use these details only to answer your enquiry. See our{" "}
+            <Link
+              to="/privacy"
+              data-testid="form-privacy-link"
+              className="text-[var(--gf-accent-text)] font-normal underline underline-offset-4"
+            >
+              privacy policy
+            </Link>
+            .
+          </p>
         </form>
       </div>
     </section>

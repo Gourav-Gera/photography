@@ -28,6 +28,14 @@ test("every page has one canonical link to its own address", () => {
   }
 });
 
+test("every service page has its own share image", () => {
+  for (const { id } of services) {
+    const page = pages.find((p) => p.path === `/service/${id}`);
+    assert.match(headTags(page), new RegExp(`og:image" content="[^"]*/og/${id}\\.jpg"`));
+    assert.ok(existsSync(new URL(`../../public/og/${id}.jpg`, import.meta.url)), id);
+  }
+});
+
 test("the home page names the studio the way people search for it", () => {
   const [home] = pages;
   assert.match(home.title, /Gera Films Ladwa/);
