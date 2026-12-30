@@ -2,12 +2,12 @@ import React from "react";
 
 const steps = [
   {
-    title: "Tell us your dates",
-    text: "Send the form, call or WhatsApp us with your functions, dates and venue.",
+    title: "Send us your plan",
+    text: "Choose your functions, photos and video, and add your dates and budget. You can also call or WhatsApp us.",
   },
   {
     title: "Get one clear quote",
-    text: "We suggest a package and give you a single price for all your functions.",
+    text: "We check your plan and budget, and give you a single price for all your functions.",
   },
   {
     title: "Plan the day together",
@@ -15,7 +15,7 @@ const steps = [
   },
   {
     title: "Receive your photos and film",
-    text: "You get your edited photos, film and album, as listed in your package.",
+    text: "You get your edited photos, video and album, as agreed in your plan.",
   },
 ];
 

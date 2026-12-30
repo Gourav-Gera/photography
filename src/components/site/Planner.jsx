@@ -1,41 +1,65 @@
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowRight, Check, MessageCircle } from "lucide-react";
+import { ArrowRight, Check, MessageCircle, RotateCcw } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { getPackage, packages } from "@/data/packages";
 import {
+  BUDGET_MAX_LENGTH,
   OTHER_PLACE,
   dayOptions,
   defaultPlan,
   extras,
   functions,
-  levels,
+  isEdited,
+  isEmpty,
+  photoOptions,
+  planLines,
   planSummary,
   planToEnquiry,
-  quotePlan,
   readPlan,
+  startPlan,
+  videoOptions,
 } from "@/data/planner";
 import { site, whatsappUrl } from "@/data/site";
 import { todayInIndia } from "../../../lib/inquiryRules.js";
 
-// Visitors choose their functions and see a starting price straight away.
+// Shows what the studio normally does. Visitors start from one of the packages,
+// change anything, add their budget and send it.
 // `onBook` receives the plan as values for the enquiry form.
 export default function Planner({ onBook }) {
   const [plan, setPlan] = useState(defaultPlan);
+  // The choices the fields start with. A new `key` draws them again.
+  const [start, setStart] = useState({ key: 0, plan: defaultPlan });
   const [today, setToday] = useState();
   const formRef = useRef(null);
   const navigate = useNavigate();
 
+  const loadPackage = (base, current) => {
+    const next = startPlan(base, current);
+    setPlan(next);
+    setStart((s) => ({ key: s.key + 1, plan: next }));
+  };
+
   // The form holds the choices, so any made before React started are kept
-  const readForm = () => setPlan(readPlan(new FormData(formRef.current)));
   useEffect(() => {
-    readForm();
+    const current = readPlan(new FormData(formRef.current));
+    if (current.base === defaultPlan.base) setPlan(current);
+    else loadPackage(current.base, current);
     setToday(todayInIndia());
   }, []);
 
-  const quote = quotePlan(plan);
+  const handleChange = (e) => {
+    const current = readPlan(new FormData(formRef.current));
+    if (e.target.name === "base") loadPackage(current.base, current);
+    else setPlan(current);
+  };
+
+  const empty = isEmpty(plan);
+  const edited = isEdited(plan);
+  const packageName = getPackage(plan.base).name;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (quote.empty) return;
+    if (empty) return;
     onBook(planToEnquiry(plan));
     navigate("#contact");
   };
@@ -48,30 +72,78 @@ export default function Planner({ onBook }) {
     >
       <form
         ref={formRef}
-        onChange={readForm}
+        onChange={handleChange}
         onSubmit={handleSubmit}
-        className="max-w-[1440px] mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start"
+        className="max-w-[1440px] mx-auto px-6 md:px-12"
       >
-        <div className="lg:col-span-7">
-          <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl leading-[1.05]">
-            Plan your <em className="italic text-[var(--gf-accent)]">functions</em>
-          </h2>
-          <p className="mt-6 max-w-lg text-[var(--gf-text-soft)] text-base md:text-lg leading-relaxed">
-            Choose what you need and see a starting price. Then send us the plan
-            on WhatsApp or with the form.
-          </p>
+        <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl leading-[1.05]">
+          Plan your <em className="italic text-[var(--gf-accent)]">functions</em>
+        </h2>
+        <p className="mt-6 max-w-xl text-[var(--gf-text-soft)] text-base md:text-lg leading-relaxed">
+          Start with what we normally do, change anything you like and add your
+          budget. Send it to us and we will reply with a quote.
+        </p>
 
-          <div className="mt-10 space-y-8">
-            <Choices legend="Which functions?" name="functions" type="checkbox" options={functions} />
-            <Choices legend="How many days?" name="days" options={dayOptions} />
-            <Choices legend="What should we make?" name="level" options={levels} />
-            <Choices legend="Anything extra?" name="extras" type="checkbox" options={extras} />
+        <fieldset className="mt-10 md:mt-14">
+          <legend className="mb-3 font-normal">Our usual plans</legend>
+          <div className="grid lg:grid-cols-3 gap-3 md:gap-5">
+            {packages.map((p) => (
+              <label key={p.id} className="relative cursor-pointer">
+                <input
+                  type="radio"
+                  name="base"
+                  value={p.id}
+                  defaultChecked={p.id === defaultPlan.base}
+                  data-testid={`planner-base-${p.id}`}
+                  className="peer sr-only"
+                />
+                <span className="block h-full p-6 md:p-8 bg-[var(--gf-surface)] border border-[var(--gf-border)] transition-colors hover:border-[var(--gf-text)] peer-checked:border-[var(--gf-accent)] peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--gf-accent)]">
+                  <span className="flex items-center justify-between gap-4">
+                    <span className="font-display text-3xl leading-none">{p.name}</span>
+                    <span
+                      aria-hidden="true"
+                      className={`w-7 h-7 flex-shrink-0 flex items-center justify-center rounded-full border ${
+                        plan.base === p.id
+                          ? "bg-[var(--gf-accent-deep)] border-[var(--gf-accent-deep)] text-white"
+                          : "border-[var(--gf-text-soft)] text-transparent"
+                      }`}
+                    >
+                      <Check size={14} />
+                    </span>
+                  </span>
+                  <span className="block mt-3 text-sm text-[var(--gf-text-soft)]">{p.tagline}</span>
+                  <span className="block mt-5 space-y-1.5">
+                    {p.details.map((detail) => (
+                      <span key={detail} className="block">
+                        {detail}
+                      </span>
+                    ))}
+                  </span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <div className="mt-12 md:mt-16 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div key={start.key} data-testid="planner-choices" className="lg:col-span-7 space-y-8">
+            <Choices legend="Which functions?" name="functions" options={functions} start={start.plan} />
+            <Choices legend="How many days?" name="days" options={dayOptions} start={start.plan} />
+            <Choices legend="Photos" name="photos" options={photoOptions} start={start.plan} />
+            <Choices
+              legend="Video"
+              hint="The complete wedding video is 3 to 4 hours long and covers every ritual."
+              name="video"
+              options={videoOptions}
+              start={start.plan}
+            />
+            <Choices legend="Album and extras" name="extras" options={extras} start={start.plan} />
             <div className="grid sm:grid-cols-2 gap-6 md:gap-8">
               <label className="block">
                 <span className="block mb-1 font-normal">Where is it?</span>
                 <select
                   name="place"
-                  defaultValue={defaultPlan.place}
+                  defaultValue={start.plan.place}
                   data-testid="planner-place"
                   className="gf-input"
                 >
@@ -94,101 +166,105 @@ export default function Planner({ onBook }) {
                   type="date"
                   name="date"
                   min={today}
+                  defaultValue={start.plan.date}
                   data-testid="planner-date"
+                  className="gf-input"
+                />
+              </label>
+              <label className="block sm:col-span-2">
+                <span className="block mb-1 font-normal">Your budget in rupees</span>
+                <input
+                  type="text"
+                  name="budget"
+                  maxLength={BUDGET_MAX_LENGTH}
+                  defaultValue={start.plan.budget}
+                  placeholder="The amount you have in mind"
+                  autoComplete="off"
+                  data-testid="planner-budget"
                   className="gf-input"
                 />
               </label>
             </div>
           </div>
-        </div>
 
-        <div className="on-dark lg:col-span-5 lg:sticky lg:top-28 p-7 md:p-10 bg-[var(--gf-accent-deep)] text-[var(--gf-text)]">
-          <div role="status" data-testid="planner-result">
-            <Result quote={quote} />
-          </div>
-          {quote.includes.length > 0 && (
-            <ul className="mt-6 pt-6 border-t border-white/25 space-y-2">
-              {quote.includes.map((item) => (
-                <li key={item} className="flex items-start gap-3">
-                  <Check size={16} aria-hidden="true" className="mt-1 flex-shrink-0 text-[var(--gf-accent-text)]" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
-          {quote.separate.length > 0 && (
-            <p data-testid="planner-separate" className="mt-6 pt-6 border-t border-white/25">
-              <span className="font-normal">Quoted separately:</span> {quote.separate.join(", ")}
+          <div
+            data-testid="planner-result"
+            className="on-dark lg:col-span-5 lg:sticky lg:top-28 p-7 md:p-10 bg-[var(--gf-accent-deep)] text-[var(--gf-text)]"
+          >
+            <h3 className="font-display text-4xl leading-none">Your plan</h3>
+            <p role="status" className="mt-3 text-[var(--gf-text-soft)]">
+              {empty
+                ? "Choose at least one thing you need."
+                : edited
+                  ? `${packageName}, with your changes`
+                  : `${packageName}, as we normally do it`}
             </p>
-          )}
-          {!quote.empty && (
-            <div className="mt-8 grid gap-3">
-              <a
-                href={whatsappUrl(
-                  `Hi Gera Films! This is my plan from your website:\n\n${planSummary(plan)}\n\nPlease confirm the date and share a final quote.`
-                )}
-                target="_blank"
-                rel="noreferrer"
-                data-testid="planner-whatsapp"
-                className="gf-btn-primary"
+            {!empty && (
+              <dl className="mt-6 border-t border-white/25">
+                {planLines(plan).map(({ label, value }) => (
+                  <div key={label} className="py-3 border-b border-white/25 sm:grid sm:grid-cols-[8.5rem_1fr] sm:gap-4">
+                    <dt className="text-[var(--gf-text-soft)]">{label}</dt>
+                    <dd className="font-normal [overflow-wrap:anywhere]">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {edited && (
+              <button
+                type="button"
+                onClick={() => loadPackage(plan.base, plan)}
+                data-testid="planner-reset"
+                className="mt-3 py-2 inline-flex items-center gap-2 font-normal underline underline-offset-4"
               >
-                <MessageCircle size={14} aria-hidden="true" /> Send on WhatsApp
-              </a>
-              <button type="submit" data-testid="planner-book" className="gf-btn-secondary">
-                Use the form <ArrowRight size={14} aria-hidden="true" />
+                <RotateCcw size={14} aria-hidden="true" /> Undo my changes
               </button>
-            </div>
-          )}
+            )}
+            {!empty && (
+              <div className="mt-6 grid gap-3">
+                <a
+                  href={whatsappUrl(
+                    `Hi Gera Films! This is my plan from your website:\n\n${planSummary(plan)}\n\nPlease confirm the date and share a quote.`
+                  )}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-testid="planner-whatsapp"
+                  className="gf-btn-primary"
+                >
+                  <MessageCircle size={14} aria-hidden="true" /> Send on WhatsApp
+                </a>
+                <button type="submit" data-testid="planner-book" className="gf-btn-secondary">
+                  Use the form <ArrowRight size={14} aria-hidden="true" />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
       </form>
     </section>
   );
 }
 
-function Result({ quote }) {
-  if (quote.empty) {
-    return <p className="font-display text-3xl leading-tight">Choose a function to see the price</p>;
-  }
-  if (!quote.package) {
-    return (
-      <>
-        <p className="font-display text-4xl leading-tight">A quote made for you</p>
-        <p className="mt-3 text-[var(--gf-text-soft)]">
-          This has no fixed price. Send us your plan and we will reply with one.
-        </p>
-      </>
-    );
-  }
+// Checkboxes for options with an id. Plain text options are radio buttons whose
+// value is the position in the list. `start` is the plan they begin with.
+function Choices({ legend, hint, name, options, start }) {
   return (
-    <>
-      <p>
-        {quote.package.name}, {quote.option.name.toLowerCase()}
-      </p>
-      <p className="mt-2 flex flex-wrap items-baseline gap-x-3">
-        <span className="font-display text-6xl xl:text-7xl leading-none">{quote.option.price}</span>
-        <span className="text-[var(--gf-text-soft)]">onwards</span>
-      </p>
-    </>
-  );
-}
-
-// Checkboxes, or radio buttons whose value is the option's position in the list.
-function Choices({ legend, name, type = "radio", options }) {
-  return (
-    <fieldset>
+    <fieldset aria-describedby={hint && `planner-${name}-hint`}>
       <legend className="mb-3 font-normal">{legend}</legend>
+      {hint && (
+        <p id={`planner-${name}-hint`} className="-mt-2 mb-3 text-[var(--gf-text-soft)]">
+          {hint}
+        </p>
+      )}
       <div className="flex flex-wrap gap-2">
         {options.map((option, i) => {
           const value = option.id ?? i;
           return (
             <label key={value} className="relative cursor-pointer">
               <input
-                type={type}
+                type={option.id ? "checkbox" : "radio"}
                 name={name}
                 value={value}
-                defaultChecked={
-                  type === "radio" ? defaultPlan[name] === i : defaultPlan[name].includes(value)
-                }
+                defaultChecked={option.id ? start[name].includes(value) : start[name] === i}
                 data-testid={`planner-${name}-${value}`}
                 className="peer sr-only"
               />

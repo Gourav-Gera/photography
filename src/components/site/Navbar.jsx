@@ -7,7 +7,6 @@ const links = [
   { label: "Work", to: "/#portfolio" },
   { label: "Films", to: "/#films" },
   { label: "About", to: "/#about" },
-  { label: "Pricing", to: "/#pricing" },
   { label: "Planner", to: "/#planner" },
   { label: "Contact", to: "#contact" },
 ];

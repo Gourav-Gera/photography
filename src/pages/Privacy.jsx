@@ -11,7 +11,7 @@ import { useSeo } from "@/lib/useSeo";
 const sections = [
   {
     title: "What we collect",
-    text: "When you send the enquiry form, we receive your name, phone number, the type and date of your event, and your email and message if you add them. If you call, WhatsApp or email us, we receive what you share there.",
+    text: "When you send the enquiry form, we receive your name, phone number, the type and date of your event, and your email, plan, budget and message if you add them. If you call, WhatsApp or email us, we receive what you share there.",
   },
   {
     title: "Why we use it",

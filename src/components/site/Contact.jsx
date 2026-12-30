@@ -26,7 +26,7 @@ const emptyForm = (eventType) => ({
   website: "",
 });
 
-// `plan` holds form values from the price planner on the home page.
+// `plan` holds form values from the planner on the home page.
 export default function Contact({ defaultEventType = eventTypes[0], plan = null }) {
   const [form, setForm] = useState(() => emptyForm(defaultEventType));
   const [loading, setLoading] = useState(false);
@@ -223,7 +223,7 @@ export default function Contact({ defaultEventType = eventTypes[0], plan = null 
                 name="message"
                 value={form.message}
                 onChange={handleChange}
-                rows={plan ? 7 : 4}
+                rows={plan ? 12 : 4}
                 maxLength={2000}
                 className="gf-input resize-none"
                 placeholder="City and venue, number of days, photos, video or album..."

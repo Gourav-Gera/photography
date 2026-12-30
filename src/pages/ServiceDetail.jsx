@@ -173,18 +173,11 @@ function ServicePage({ service }) {
           <p className="mt-10 text-[var(--gf-text-soft)]">
             Planning your budget?{" "}
             <Link
-              to="/#pricing"
-              className="text-[var(--gf-accent-text)] font-normal underline underline-offset-4"
-            >
-              See our photo, video and album prices
-            </Link>{" "}
-            or{" "}
-            <Link
               to="/#planner"
               data-testid="service-planner-link"
               className="text-[var(--gf-accent-text)] font-normal underline underline-offset-4"
             >
-              plan your functions
+              Choose your photos, video and album, and send us your budget
             </Link>
           </p>
           <p className="mt-3 text-[var(--gf-text-soft)]">

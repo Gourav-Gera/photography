@@ -1,7 +1,6 @@
 import { site } from "./site.js";
 import { services } from "./services.js";
 import { faqs } from "./faqs.js";
-import { packages } from "./packages.js";
 import { photos } from "./photos.js";
 
 const businessId = `${site.url}/#business`;
@@ -23,7 +22,6 @@ const business = {
   telephone: site.phone,
   email: site.email,
   foundingDate: site.founded,
-  priceRange: `From ${packages[0].options[0].price}`,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,

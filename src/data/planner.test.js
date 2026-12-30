@@ -1,117 +1,132 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getPackage } from "./packages.js";
+import { getPackage, packages } from "./packages.js";
 import { eventTypes } from "./services.js";
 import {
   OTHER_PLACE,
   defaultPlan,
   extras,
+  formatBudget,
   functions,
+  isEdited,
+  isEmpty,
+  planLines,
   planSummary,
   planToEnquiry,
-  quotePlan,
   readPlan,
+  startPlan,
+  videoOptions,
 } from "./planner.js";
 
 const plan = (changes) => ({ ...defaultPlan, ...changes });
-const packageId = (changes) => quotePlan(plan(changes)).package?.id;
+const nothing = { functions: [], photos: [], video: [], extras: [] };
+const eventType = (changes) => planToEnquiry(plan(changes)).event_type;
 
 test("every choice maps to an event type in the enquiry form", () => {
-  for (const { id, eventType } of [...functions, ...extras]) {
-    assert.ok(eventTypes.includes(eventType), id);
+  for (const { id, eventType: type } of [...functions, ...videoOptions, ...extras]) {
+    if (type) assert.ok(eventTypes.includes(type), id);
   }
-  assert.ok(eventTypes.includes(planToEnquiry(plan({ place: "Delhi" })).event_type));
+  assert.ok(functions.every((f) => f.eventType));
 });
 
-test("suggests the package that fits the functions, days and place", () => {
-  assert.equal(packageId({ functions: ["roka"] }), "intimate");
-  assert.equal(packageId({ functions: ["birthday"], place: "Delhi" }), "intimate");
-  assert.equal(packageId({ functions: ["wedding"] }), "signature");
-  assert.equal(packageId({ functions: ["roka", "pre-wedding"] }), "signature");
-  assert.equal(packageId({ functions: ["wedding"], days: 1 }), "odyssey");
-  assert.equal(packageId({ functions: ["wedding"], place: "Rajasthan" }), "odyssey");
-  assert.equal(packageId({ functions: ["wedding"], place: OTHER_PLACE }), "odyssey");
+test("chooses the event type that describes the plan best", () => {
+  assert.equal(eventType({ functions: ["haldi", "wedding"] }), "Wedding");
+  assert.equal(eventType({ place: "Rajasthan" }), "Destination Wedding");
+  assert.equal(eventType({ place: OTHER_PLACE }), "Destination Wedding");
+  assert.equal(eventType({ functions: ["birthday"], place: "Delhi" }), "Birthday / Party");
+  assert.equal(eventType({ ...nothing, video: ["reels"] }), "Reels Shoot");
+  assert.equal(eventType({ ...nothing, extras: ["makeup"] }), "Bridal Makeup / Parlour");
+  assert.equal(eventType({ ...nothing, photos: ["candid"] }), "Other");
+  for (const type of ["Destination Wedding", "Other"]) assert.ok(eventTypes.includes(type));
 });
 
-test("shows the price from packages.js and everything up to the chosen level", () => {
-  const signature = getPackage("signature");
-  for (const level of [0, 1, 2]) {
-    const quote = quotePlan(plan({ level }));
-    assert.equal(quote.option.price, signature.options[level].price);
-    assert.deepEqual(
-      quote.includes,
-      signature.options.slice(0, level + 1).flatMap((o) => o.includes)
-    );
+test("starts from a package and keeps the place, date and budget", () => {
+  const given = { place: "Karnal", date: "2999-02-14", budget: "50000" };
+  for (const { id, plan: usual } of packages) {
+    assert.deepEqual(startPlan(id, plan(given)), { base: id, ...usual, ...given });
+    assert.equal(isEdited(startPlan(id)), false);
   }
 });
 
-test("gives no price for work that is quoted individually", () => {
-  for (const changes of [
-    { functions: ["haldi", "mehndi"] },
-    { functions: [], extras: ["reels"] },
-    { functions: ["haldi"], days: 1 },
-    { functions: ["birthday"], days: 1 },
-  ]) {
-    const quote = quotePlan(plan(changes));
-    assert.equal(quote.package, null);
-    assert.equal(quote.empty, false);
-    assert.doesNotMatch(planSummary(plan(changes)), /₹/);
-  }
-  assert.equal(quotePlan(plan({ functions: [] })).empty, true);
+test("knows when the visitor changed the usual plan", () => {
+  const usual = getPackage(defaultPlan.base).plan;
+  assert.equal(isEdited(plan({ days: 1 })), true);
+  assert.equal(isEdited(plan({ video: [] })), true);
+  assert.equal(isEdited(plan({ extras: ["usb"] })), true);
+  assert.equal(isEdited(plan({ photos: [...usual.photos].reverse() })), false);
+  assert.equal(isEdited(plan({ budget: "50000", place: "Delhi" })), false);
 });
 
-test("says what the starting price does not include", () => {
-  const separate = (changes) => quotePlan(plan(changes)).separate;
-  assert.deepEqual(separate({}), []);
-  assert.deepEqual(separate({ functions: ["wedding", "haldi"], extras: ["drone"] }), ["Haldi", "Drone"]);
-  // The multi-day package covers haldi, and has a drone pilot from the video level up
-  assert.deepEqual(separate({ functions: ["wedding", "haldi"], extras: ["drone"], days: 1 }), []);
-  assert.deepEqual(separate({ extras: ["drone"], days: 1, level: 0 }), ["Drone"]);
-  assert.deepEqual(separate({ functions: ["wedding", "pre-wedding"] }), ["Pre-wedding shoot"]);
-  assert.deepEqual(separate({ days: 3, place: "Punjab" }), ["Days after the third", "Travel and stay"]);
+test("a plan without any choice is empty", () => {
+  assert.equal(isEmpty(plan(nothing)), true);
+  assert.equal(isEmpty(plan({ ...nothing, extras: ["album"] })), false);
+});
+
+test("writes budgets as rupees and keeps words as typed", () => {
+  for (const typed of ["150000", "1,50,000", "₹150000", "Rs. 1,50,000/-"]) {
+    assert.equal(formatBudget(typed), "₹1,50,000");
+  }
+  assert.equal(formatBudget("1.5 lakh"), "1.5 lakh");
+  assert.equal(formatBudget("50k\nto 60k"), "50k to 60k");
+  assert.equal(formatBudget("  "), "");
+});
+
+test("only a wedding video is described as 3 to 4 hours long", () => {
+  const video = (changes) => planLines(plan(changes)).find((l) => l.label === "Video").value;
+  assert.match(video({ functions: ["wedding"] }), /Complete wedding video \(3–4 hours\)/);
+  assert.match(video({ functions: ["birthday"] }), /^Complete video/);
 });
 
 test("writes the plan as a message for WhatsApp and the form", () => {
   const full = plan({
-    functions: ["wedding", "haldi"],
-    extras: ["reels"],
+    functions: ["haldi", "wedding"],
     days: 1,
+    video: ["complete", "reels"],
     place: "Karnal",
     date: "2999-02-14",
+    budget: "60000",
   });
-  const { price } = getPackage("odyssey").options[1];
   assert.deepEqual(planToEnquiry(full), {
     event_type: "Wedding",
     event_date: "2999-02-14",
     message: [
-      "Functions: Wedding and Haldi",
-      "Extras: Reels",
-      "Coverage: Photos + video, 2 days",
-      `Package: The Odyssey, from ${price}`,
+      "Plan: The Signature, with my changes",
+      "Functions: Haldi and Wedding",
+      "Days: 2 days",
+      "Photos: Candid photos, Family and stage photos and Couple portraits",
+      "Video: Complete wedding video (3–4 hours) and Reels",
+      "Album and extras: Printed album",
       "Place: Karnal",
       "Date: 14 February 2999",
+      "Budget: ₹60,000",
     ].join("\n"),
   });
 });
 
-test("leaves out a date that has passed", () => {
-  const old = plan({ date: "2020-01-01" });
+test("leaves out what was not chosen, and a date that has passed", () => {
+  const old = plan({ video: [], date: "2020-01-01" });
   assert.equal(planToEnquiry(old).event_date, "");
-  assert.doesNotMatch(planSummary(old), /Date/);
+  assert.doesNotMatch(planSummary(old), /Video|Date|Budget/);
 });
 
 test("reads the form and ignores values that are not offered", () => {
   const data = new FormData();
-  data.append("functions", "roka");
+  data.append("base", "unknown");
+  data.append("functions", "wedding");
   data.append("functions", "haldi");
-  data.append("days", "2");
-  data.append("level", "9");
+  data.append("functions", "unknown");
+  data.append("days", "9");
+  data.append("video", "complete");
+  data.append("budget", "50k");
   assert.deepEqual(readPlan(data), {
-    functions: ["roka", "haldi"],
+    base: defaultPlan.base,
+    functions: ["haldi", "wedding"],
+    days: 0,
+    photos: [],
+    video: ["complete"],
     extras: [],
-    days: 2,
-    level: defaultPlan.level,
     place: defaultPlan.place,
     date: "",
+    budget: "50k",
   });
 });

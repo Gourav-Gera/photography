@@ -5,7 +5,6 @@ import Services from "@/components/site/Services";
 import Portfolio from "@/components/site/Portfolio";
 import Films from "@/components/site/Films";
 import About from "@/components/site/About";
-import Pricing from "@/components/site/Pricing";
 import Planner from "@/components/site/Planner";
 import Locations from "@/components/site/Locations";
 import Process from "@/components/site/Process";
@@ -31,7 +30,6 @@ export default function Home() {
         <Portfolio />
         <Films />
         <About />
-        <Pricing />
         <Planner onBook={setPlan} />
         <Locations />
         <Process />

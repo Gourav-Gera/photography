@@ -1,10 +1,4 @@
-import { getPackage } from "./packages.js";
 import { fullAddress, joinNames, site, travelText } from "./site.js";
-
-const prices = (id) => {
-  const [photos, video, album] = getPackage(id).options.map((o) => o.price);
-  return `${photos} for photos, ${video} with video and ${album} with video and album`;
-};
 
 export const faqs = [
   {
@@ -25,7 +19,11 @@ export const faqs = [
   },
   {
     q: "Do you provide video and albums as well as photos?",
-    a: "Yes. Every package can be booked as photos only, photos with video, or photos with video and a printed album. Wedding packages with video include the complete wedding video as well as a short film.",
+    a: "Yes. You can book photos, video and printed albums together, or only the ones you need. Choose them in the planner on our home page.",
+  },
+  {
+    q: "How long is the wedding video?",
+    a: "The complete wedding video is 3 to 4 hours long and covers every ritual. You can also ask for a short highlight film and reels.",
   },
   {
     q: "Can I book haldi, mehndi and the wedding together?",
@@ -33,7 +31,7 @@ export const faqs = [
   },
   {
     q: "How much does a shoot cost?",
-    a: `Small functions start from ${prices("intimate")}. Weddings start from ${prices("signature")}. The final price depends on the location, the number of days, the team size and what you want delivered.`,
+    a: "It depends on your functions, the location, the number of days and what you want delivered. Choose what you need in the planner on our home page, add your budget and send it to us. We will reply with a quote before you book.",
   },
   {
     q: "Do you shoot only reels, without a full package?",
