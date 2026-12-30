@@ -1,10 +1,10 @@
 import { isValidEventDate } from "../../lib/inquiryRules.js";
-import { getPackage } from "./packages.js";
 import { joinNames, site } from "./site.js";
 
-// Choices for the planner on the home page. A visitor starts from one of the
-// studio's packages, changes anything and adds a budget. `eventType` must be one
-// of eventTypes in services.js.
+// Choices for the planner on the home page. A visitor starts from what the
+// studio normally does for a wedding, changes anything and adds a budget. There
+// are no prices on the site: the studio replies with a quote. `eventType` must
+// be one of eventTypes in services.js.
 export const functions = [
   { id: "roka", label: "Roka / Engagement", eventType: "Roka / Small Function" },
   { id: "haldi", label: "Haldi", eventType: "Haldi / Mehndi" },
@@ -42,33 +42,32 @@ export const BUDGET_MAX_LENGTH = 30;
 
 const groups = { functions, photos: photoOptions, video: videoOptions, extras };
 
-// The plan for a package, keeping the place, date and budget already given.
-export const startPlan = (base, { place, date, budget } = {}) => ({
-  base,
-  ...getPackage(base).plan,
-  place: place ?? site.address.city,
-  date: date ?? "",
-  budget: budget ?? "",
-});
+// What the studio normally does for a wedding.
+const usual = {
+  functions: ["wedding"],
+  days: 0, // index in dayOptions
+  photos: ["candid", "family", "couple"],
+  video: ["complete", "highlight"],
+  extras: ["album"],
+};
 
-export const defaultPlan = startPlan("signature");
+export const defaultPlan = { ...usual, place: site.address.city, date: "", budget: "" };
+
+// Undoes the changes, keeping the place, date and budget already given.
+export const resetPlan = (plan) => ({ ...plan, ...usual });
 
 const pick = (group, plan) => groups[group].filter(({ id }) => plan[group].includes(id));
 
 export const isEmpty = (plan) => Object.keys(groups).every((group) => plan[group].length === 0);
 
-// True when the visitor has changed what the package normally includes.
-export function isEdited(plan) {
-  const usual = getPackage(plan.base).plan;
-  return (
-    plan.days !== usual.days ||
-    Object.keys(groups).some(
-      (group) =>
-        plan[group].length !== usual[group].length ||
-        plan[group].some((id) => !usual[group].includes(id))
-    )
+// True when the visitor has changed the usual choices.
+export const isEdited = (plan) =>
+  plan.days !== usual.days ||
+  Object.keys(groups).some(
+    (group) =>
+      plan[group].length !== usual[group].length ||
+      plan[group].some((id) => !usual[group].includes(id))
   );
-}
 
 // Writes plain numbers the Indian way and leaves "1.5 lakh" or "50k" as typed.
 export function formatBudget(value) {
@@ -110,10 +109,9 @@ export function planLines(plan) {
 }
 
 export const planSummary = (plan) =>
-  [
-    `Plan: ${getPackage(plan.base).name}${isEdited(plan) ? ", with my changes" : ""}`,
-    ...planLines(plan).map(({ label, value }) => `${label}: ${value}`),
-  ].join("\n");
+  planLines(plan)
+    .map(({ label, value }) => `${label}: ${value}`)
+    .join("\n");
 
 // Values for the enquiry form fields.
 export function planToEnquiry(plan) {
@@ -140,10 +138,8 @@ export function readPlan(data) {
     const chosen = data.getAll(group);
     return groups[group].map(({ id }) => id).filter((id) => chosen.includes(id));
   };
-  const base = getPackage(data.get("base")) ? data.get("base") : defaultPlan.base;
   const days = Number(data.get("days") ?? 0);
   return {
-    base,
     functions: choices("functions"),
     days: days in dayOptions ? days : 0,
     photos: choices("photos"),

@@ -1,20 +1,23 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { getPackage, packages } from "./packages.js";
+import { faqs } from "./faqs.js";
+import { homeSeo } from "./seo.js";
 import { eventTypes } from "./services.js";
 import {
   OTHER_PLACE,
+  dayOptions,
   defaultPlan,
   extras,
   formatBudget,
   functions,
   isEdited,
   isEmpty,
+  photoOptions,
   planLines,
   planSummary,
   planToEnquiry,
   readPlan,
-  startPlan,
+  resetPlan,
   videoOptions,
 } from "./planner.js";
 
@@ -40,20 +43,32 @@ test("chooses the event type that describes the plan best", () => {
   for (const type of ["Destination Wedding", "Other"]) assert.ok(eventTypes.includes(type));
 });
 
-test("starts from a package and keeps the place, date and budget", () => {
-  const given = { place: "Karnal", date: "2999-02-14", budget: "50000" };
-  for (const { id, plan: usual } of packages) {
-    assert.deepEqual(startPlan(id, plan(given)), { base: id, ...usual, ...given });
-    assert.equal(isEdited(startPlan(id)), false);
+test("starts with choices that exist, including the complete wedding video", () => {
+  const options = { functions, photos: photoOptions, video: videoOptions, extras };
+  for (const [group, list] of Object.entries(options)) {
+    const known = list.map((o) => o.id);
+    assert.ok(defaultPlan[group].length > 0, group);
+    assert.ok(defaultPlan[group].every((id) => known.includes(id)), group);
   }
+  assert.ok(defaultPlan.days in dayOptions);
+  assert.match(planSummary(defaultPlan), /Complete wedding video \(3–4 hours\)/);
+});
+
+test("undoing changes keeps the place, date and budget", () => {
+  const given = { place: "Karnal", date: "2999-02-14", budget: "50000" };
+  assert.deepEqual(resetPlan(plan({ ...given, ...nothing, days: 2 })), plan(given));
+});
+
+test("no rupee prices are shown, because every quote is made for the client", () => {
+  assert.doesNotMatch(JSON.stringify([planSummary(defaultPlan), faqs, homeSeo]), /₹|priceRange/);
 });
 
 test("knows when the visitor changed the usual plan", () => {
-  const usual = getPackage(defaultPlan.base).plan;
+  assert.equal(isEdited(defaultPlan), false);
   assert.equal(isEdited(plan({ days: 1 })), true);
   assert.equal(isEdited(plan({ video: [] })), true);
   assert.equal(isEdited(plan({ extras: ["usb"] })), true);
-  assert.equal(isEdited(plan({ photos: [...usual.photos].reverse() })), false);
+  assert.equal(isEdited(plan({ photos: [...defaultPlan.photos].reverse() })), false);
   assert.equal(isEdited(plan({ budget: "50000", place: "Delhi" })), false);
 });
 
@@ -90,7 +105,6 @@ test("writes the plan as a message for WhatsApp and the form", () => {
     event_type: "Wedding",
     event_date: "2999-02-14",
     message: [
-      "Plan: The Signature, with my changes",
       "Functions: Haldi and Wedding",
       "Days: 2 days",
       "Photos: Candid photos, Family and stage photos and Couple portraits",
@@ -111,7 +125,6 @@ test("leaves out what was not chosen, and a date that has passed", () => {
 
 test("reads the form and ignores values that are not offered", () => {
   const data = new FormData();
-  data.append("base", "unknown");
   data.append("functions", "wedding");
   data.append("functions", "haldi");
   data.append("functions", "unknown");
@@ -119,7 +132,6 @@ test("reads the form and ignores values that are not offered", () => {
   data.append("video", "complete");
   data.append("budget", "50k");
   assert.deepEqual(readPlan(data), {
-    base: defaultPlan.base,
     functions: ["haldi", "wedding"],
     days: 0,
     photos: [],
