@@ -9,7 +9,7 @@ export default function About() {
     <section
       id="about"
       data-testid="about-section"
-      className="py-20 md:py-28 bg-[var(--gf-bg)] transition-colors duration-500 overflow-hidden"
+      className="gf-section bg-[var(--gf-surface)] transition-colors duration-500 overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-14 lg:gap-24 items-center">
         <div className="lg:col-span-6 relative pb-16 md:pb-20">
@@ -22,7 +22,7 @@ export default function About() {
           <Photo
             photo={photos.engagementBride}
             sizes="(min-width: 1024px) 25vw, 50vw"
-            className="absolute bottom-0 right-0 w-1/2 aspect-[4/5] object-cover border-8 border-[var(--gf-bg)] transition-colors duration-500"
+            className="absolute bottom-0 right-0 w-1/2 aspect-[4/5] object-cover border-8 border-[var(--gf-surface)] transition-colors duration-500"
           />
         </div>
 

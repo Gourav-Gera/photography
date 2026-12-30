@@ -104,7 +104,7 @@ function ServicePage({ service }) {
         {gallery.length > 0 && (
           <section
             aria-label={`${service.title} photos`}
-            className="pb-20 md:pb-28 max-w-[1440px] mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-4 md:gap-5"
+            className="pb-16 md:pb-24 max-w-[1440px] mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-4 md:gap-5"
           >
             {gallery.map(({ photo }, i) => {
               // An odd last photo fills the row instead of leaving a gap
@@ -144,7 +144,7 @@ function ServicePage({ service }) {
         {films.length > 0 && (
           <section
             data-testid="service-films"
-            className="pb-20 md:pb-28 max-w-[1440px] mx-auto px-6 md:px-12"
+            className="pb-16 md:pb-24 max-w-[1440px] mx-auto px-6 md:px-12"
           >
             <h2 className="mb-8 font-display font-light text-4xl md:text-5xl text-[var(--gf-text)]">
               Watch our films
@@ -155,7 +155,7 @@ function ServicePage({ service }) {
 
         <section
           data-testid="service-tips"
-          className="pb-20 md:pb-28 max-w-[1440px] mx-auto px-6 md:px-12"
+          className="pb-16 md:pb-24 max-w-[1440px] mx-auto px-6 md:px-12"
         >
           <h2 className="font-display font-light text-4xl md:text-5xl text-[var(--gf-text)]">
             Planning tips
@@ -185,7 +185,7 @@ function ServicePage({ service }) {
           </p>
         </section>
 
-        <section className="py-20 md:py-28 bg-[var(--gf-surface)] transition-colors duration-500">
+        <section className="gf-section bg-[var(--gf-surface)] transition-colors duration-500">
           <div className="max-w-[1440px] mx-auto px-6 md:px-12">
             <h2 className="font-display font-light text-4xl md:text-5xl text-[var(--gf-text)]">
               More services in {site.address.city}

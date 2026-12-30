@@ -18,7 +18,7 @@ export default function Portfolio() {
     <section
       id="portfolio"
       data-testid="portfolio-section"
-      className="py-20 md:py-28 bg-[var(--gf-surface)] transition-colors duration-500"
+      className="gf-section bg-[var(--gf-surface)] transition-colors duration-500"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10">

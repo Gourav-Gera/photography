@@ -1,7 +1,7 @@
 import React from "react";
 import { Instagram, Youtube, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
-import { fullAddress, mapsUrl, site, travelText } from "@/data/site";
+import { fullAddress, mapsUrl, site } from "@/data/site";
 import { services } from "@/data/services";
 
 const explore = [
@@ -111,18 +111,17 @@ export default function Footer() {
       </div>
 
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 mt-14">
-        <div className="pt-6 border-t border-[var(--gf-border)] flex flex-col gap-3 text-sm text-[var(--gf-text-soft)]">
-          <p>
-            Serving {site.areas.join(", ")} and nearby towns. We also travel to{" "}
-            {travelText}.
-          </p>
+        <p className="text-sm text-[var(--gf-text-soft)]">
+          Serving {site.areas.join(", ")} and nearby towns.
+        </p>
+        <div className="mt-6 pt-6 border-t border-[var(--gf-border)] flex flex-wrap items-center justify-between gap-x-8 gap-y-3 text-sm text-[var(--gf-text-soft)]">
           <p suppressHydrationWarning>
             © {new Date().getFullYear()} {site.name}. All rights reserved.
           </p>
           <Link
             to="/privacy"
             data-testid="footer-privacy"
-            className="self-start py-1 underline underline-offset-4 hover:text-[var(--gf-accent-text)] transition-colors"
+            className="py-1 underline underline-offset-4 hover:text-[var(--gf-accent-text)] transition-colors"
           >
             Privacy policy
           </Link>

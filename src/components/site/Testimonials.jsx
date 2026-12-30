@@ -40,7 +40,7 @@ export default function Testimonials() {
     <section
       data-testid="testimonials-section"
       aria-label="Client reviews"
-      className="py-20 md:py-28 bg-[var(--gf-bg)] transition-colors duration-500"
+      className="gf-section bg-[var(--gf-bg)] transition-colors duration-500"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}

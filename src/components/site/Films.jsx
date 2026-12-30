@@ -8,7 +8,7 @@ export default function Films() {
     <section
       id="films"
       data-testid="films-section"
-      className="on-dark py-20 md:py-28 bg-[var(--gf-bg)] text-[var(--gf-text)]"
+      className="on-dark gf-section bg-[var(--gf-bg)] text-[var(--gf-text)]"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 mb-10 md:mb-14">

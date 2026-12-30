@@ -1,13 +1,19 @@
 import React from "react";
 import { MessageCircle } from "lucide-react";
-import { joinNames, site, whatsappUrl } from "@/data/site";
+import { joinNames, site, travelText, whatsappUrl } from "@/data/site";
+
+const places = [
+  { title: "Near our studio", text: joinNames(site.areas) },
+  { title: "Outstation functions", text: travelText },
+  { title: "Any other city", text: "Send us the city and dates, and we will check for you." },
+];
 
 export default function Locations() {
   return (
     <section
       id="locations"
       data-testid="locations-section"
-      className="pt-20 md:pt-28 bg-[var(--gf-bg)] text-[var(--gf-text)] transition-colors duration-500"
+      className="gf-section bg-[var(--gf-surface)] text-[var(--gf-text)] transition-colors duration-500"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-10 lg:gap-20">
         <div className="lg:col-span-5">
@@ -15,9 +21,8 @@ export default function Locations() {
             Where we <em className="italic text-[var(--gf-accent)]">shoot</em>
           </h2>
           <p className="mt-6 max-w-md text-[var(--gf-text-soft)] text-base md:text-lg leading-relaxed">
-            Our studio is in {site.address.city}, and we travel to your venue.
-            The quote depends on your location, so send us the city and your
-            dates.
+            Our studio is in {site.address.city}, and our team comes to your
+            venue. The quote depends on the location.
           </p>
           <a
             href={whatsappUrl("Hi Gera Films! My function is in (city) on (date). Please share a quote.")}
@@ -30,21 +35,14 @@ export default function Locations() {
           </a>
         </div>
 
-        <div className="lg:col-span-7">
-          <h3 className="text-[var(--gf-text-soft)]">We travel to</h3>
-          <ul className="mt-3 grid sm:grid-cols-2 gap-x-8 border-t border-[var(--gf-border)]">
-            {site.travelAreas.map(({ name }) => (
-              <li
-                key={name}
-                className="py-4 md:py-5 border-b border-[var(--gf-border)] font-display text-3xl md:text-4xl leading-tight"
-              >
-                {name}
-              </li>
-            ))}
-          </ul>
-          <h3 className="mt-8 text-[var(--gf-text-soft)]">Near our studio</h3>
-          <p className="mt-2 text-base md:text-lg leading-relaxed">{joinNames(site.areas)}</p>
-        </div>
+        <dl className="lg:col-span-7 border-y border-[var(--gf-border)] divide-y divide-[var(--gf-border)]">
+          {places.map(({ title, text }) => (
+            <div key={title} className="py-6 md:py-7 grid sm:grid-cols-[13rem_1fr] gap-2 sm:gap-8">
+              <dt className="font-display text-2xl leading-tight">{title}</dt>
+              <dd className="text-[var(--gf-text-soft)] text-base md:text-lg leading-relaxed">{text}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   );

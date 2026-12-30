@@ -34,6 +34,20 @@
     --gf-placeholder: rgba(245, 240, 235, 0.45);
 }
 
+/* Dropdowns, date pickers and scrollbars drawn by the browser follow the theme */
+.dark {
+    color-scheme: dark;
+}
+
+/* The space above and below every section. Neighbouring sections alternate
+   between --gf-bg and --gf-surface. The scroll margin keeps headings clear of
+   the fixed navbar when a menu link jumps to them. */
+@layer components {
+    .gf-section {
+        @apply py-16 md:py-24 scroll-mt-10 md:scroll-mt-4;
+    }
+}
+
 html,
 body,
 #root {
@@ -253,17 +267,38 @@ html {
     color: var(--gf-placeholder);
 }
 
-/* Fix select options in dark mode */
-.dark select.gf-input option {
+/* One height for text, date and dropdown fields that sit side by side */
+input.gf-input,
+select.gf-input {
+    height: 3.125rem;
+}
+
+/* Our own arrow, so the text lines up with the other fields */
+select.gf-input {
+    appearance: none;
+    padding-right: 1.75rem;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23c88775' stroke-width='1.5'><path d='m4 6 4 4 4-4'/></svg>") no-repeat right center;
+    cursor: pointer;
+}
+
+/* The open list. Group titles need their own colours, or they stay white. */
+select.gf-input option,
+select.gf-input optgroup {
     background-color: var(--gf-surface);
     color: var(--gf-text);
 }
 
-/* Fix date input color in dark mode */
-.dark input[type="date"].gf-input {
-    color-scheme: dark;
+select.gf-input optgroup {
+    color: var(--gf-accent-text);
+    font-weight: 500;
 }
 
+/* Saved details filled in by the browser keep our colours */
+.gf-input:-webkit-autofill {
+    -webkit-text-fill-color: var(--gf-text);
+    caret-color: var(--gf-text);
+    transition: background-color 99999s;
+}
 
 .overline {
     font-family: "Outfit", sans-serif;

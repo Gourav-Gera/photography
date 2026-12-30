@@ -8,7 +8,7 @@ export default function Faq() {
     <section
       id="faq"
       data-testid="faq-section"
-      className="py-20 md:py-28 bg-[var(--gf-bg)] transition-colors duration-500"
+      className="gf-section bg-[var(--gf-surface)] transition-colors duration-500"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-10 lg:gap-20">
         <div className="lg:col-span-4">

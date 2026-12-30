@@ -103,7 +103,7 @@ export default function Contact({ defaultEventType = eventTypes[0], plan = null 
     <section
       id="contact"
       data-testid="contact-section"
-      className="py-20 md:py-28 bg-[var(--gf-bg)] transition-colors duration-500"
+      className="gf-section bg-[var(--gf-bg)] transition-colors duration-500"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-12 lg:gap-20">
         <div className="lg:col-span-5">

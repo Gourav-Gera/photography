@@ -24,7 +24,7 @@ export default function Process() {
     <section
       id="process"
       data-testid="process-section"
-      className="pt-20 md:pt-28 bg-[var(--gf-bg)] text-[var(--gf-text)] transition-colors duration-500"
+      className="gf-section bg-[var(--gf-bg)] text-[var(--gf-text)] transition-colors duration-500"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <h2 className="font-display font-light text-4xl md:text-5xl lg:text-6xl leading-[1.05]">

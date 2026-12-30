@@ -59,7 +59,7 @@ export default function Planner({ onBook }) {
     <section
       id="planner"
       data-testid="planner-section"
-      className="pt-20 md:pt-28 bg-[var(--gf-bg)] text-[var(--gf-text)] transition-colors duration-500"
+      className="gf-section bg-[var(--gf-bg)] text-[var(--gf-text)] transition-colors duration-500"
     >
       <form
         ref={formRef}
@@ -75,7 +75,7 @@ export default function Planner({ onBook }) {
           like, add your budget and send it to us. We will reply with a quote.
         </p>
 
-        <div className="mt-12 md:mt-16 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div className="mt-10 md:mt-14 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div key={start.key} data-testid="planner-choices" className="lg:col-span-7 space-y-8">
             <Choices legend="Which functions?" name="functions" options={functions} start={start.plan} />
             <Choices legend="How many days?" name="days" options={dayOptions} start={start.plan} />
