@@ -183,6 +183,58 @@ html {
     animation: gf-fade 0.4s ease backwards;
 }
 
+/* Hero slideshow: photos fade into each other while the one on screen slowly
+   grows. Only opacity and transform change, which costs the phone very little. */
+.gf-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 1.4s ease, transform 8s ease-out;
+}
+
+.gf-slide-on {
+    opacity: 1;
+}
+
+.gf-slide-on.gf-slide-zoom {
+    transform: scale(1.06);
+}
+
+/* Sections rise gently into place while scrolling. The browser drives this from
+   the scroll position, without JavaScript. Browsers that cannot do it simply
+   show the content. An overflow-hidden parent would stop it: use overflow-clip. */
+@keyframes gf-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+        .gf-section > * > :not(ul, ol),
+        .gf-section > * > :is(ul, ol) > li {
+            animation: gf-reveal linear backwards;
+            animation-timeline: view();
+            animation-range: entry 0% entry 10rem;
+        }
+
+        /* Neighbouring cards follow one after the other */
+        .gf-section > * > :is(ul, ol) > li:nth-child(even) {
+            animation-range-end: entry 14rem;
+        }
+    }
+}
+
+/* The arrow in a button leans forward on hover */
+.lucide-arrow-right {
+    transition: transform 0.3s ease;
+}
+
+:is(a, button):hover > .lucide-arrow-right {
+    transform: translateX(4px);
+}
+
 /* Grain overlay (subtle) */
 .grain {
     position: relative;

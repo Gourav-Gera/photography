@@ -33,7 +33,7 @@ test("every choice maps to an event type in the enquiry form", () => {
 });
 
 test("chooses the event type that describes the plan best", () => {
-  assert.equal(eventType({ functions: ["haldi", "wedding"] }), "Wedding");
+  assert.equal(eventType({ functions: ["roka", "wedding"] }), "Wedding");
   assert.equal(eventType({ place: "Rajasthan" }), "Destination Wedding");
   assert.equal(eventType({ place: OTHER_PLACE }), "Destination Wedding");
   assert.equal(eventType({ functions: ["birthday"], place: "Delhi" }), "Birthday / Party");
@@ -52,6 +52,12 @@ test("starts with choices that exist, including the complete wedding video", () 
   }
   assert.ok(defaultPlan.days in dayOptions);
   assert.match(planSummary(defaultPlan), /Complete wedding video \(3–4 hours\)/);
+});
+
+test("haldi, mehndi and sangeet belong to the wedding", () => {
+  assert.ok(functions.every(({ id }) => !["haldi", "mehndi", "sangeet"].includes(id)));
+  assert.match(planSummary(defaultPlan), /^Functions: Wedding \(haldi, mehndi, sangeet\)$/m);
+  assert.doesNotMatch(planSummary(plan({ functions: ["reception"] })), /haldi/);
 });
 
 test("undoing changes keeps the place, date and budget", () => {
@@ -94,7 +100,7 @@ test("only a wedding video is described as 3 to 4 hours long", () => {
 
 test("writes the plan as a message for WhatsApp and the form", () => {
   const full = plan({
-    functions: ["haldi", "wedding"],
+    functions: ["roka", "wedding"],
     days: 1,
     video: ["complete", "reels"],
     place: "Karnal",
@@ -105,7 +111,7 @@ test("writes the plan as a message for WhatsApp and the form", () => {
     event_type: "Wedding",
     event_date: "2999-02-14",
     message: [
-      "Functions: Haldi and Wedding",
+      "Functions: Roka / Engagement and Wedding (haldi, mehndi, sangeet)",
       "Days: 2 days",
       "Photos: Candid photos, Family and stage photos and Couple portraits",
       "Video: Complete wedding video (3–4 hours) and Reels",
@@ -126,13 +132,13 @@ test("leaves out what was not chosen, and a date that has passed", () => {
 test("reads the form and ignores values that are not offered", () => {
   const data = new FormData();
   data.append("functions", "wedding");
-  data.append("functions", "haldi");
+  data.append("functions", "roka");
   data.append("functions", "unknown");
   data.append("days", "9");
   data.append("video", "complete");
   data.append("budget", "50k");
   assert.deepEqual(readPlan(data), {
-    functions: ["haldi", "wedding"],
+    functions: ["roka", "wedding"],
     days: 0,
     photos: [],
     video: ["complete"],

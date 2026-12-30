@@ -27,7 +27,7 @@ export const faqs = [
   },
   {
     q: "Can I book haldi, mehndi and the wedding together?",
-    a: "Yes. Tell us all your function dates in one enquiry and we will prepare a single quote for photos, films, reels and bridal make-up.",
+    a: "Yes. Our wedding plan includes haldi, mehndi and sangeet. Tell us all your dates in one enquiry and we will prepare a single quote for photos, films, reels and bridal make-up.",
   },
   {
     q: "How much does a shoot cost?",

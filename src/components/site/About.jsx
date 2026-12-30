@@ -9,7 +9,7 @@ export default function About() {
     <section
       id="about"
       data-testid="about-section"
-      className="gf-section bg-[var(--gf-surface)] transition-colors duration-500 overflow-hidden"
+      className="gf-section bg-[var(--gf-surface)] transition-colors duration-500 overflow-clip"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid lg:grid-cols-12 gap-14 lg:gap-24 items-center">
         <div className="lg:col-span-6 relative pb-16 md:pb-20">

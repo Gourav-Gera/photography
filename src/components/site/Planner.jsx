@@ -77,7 +77,13 @@ export default function Planner({ onBook }) {
 
         <div className="mt-10 md:mt-14 grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           <div key={start.key} data-testid="planner-choices" className="lg:col-span-7 space-y-8">
-            <Choices legend="Which functions?" name="functions" options={functions} start={start.plan} />
+            <Choices
+              legend="Which functions?"
+              hint="Wedding includes haldi, mehndi and sangeet."
+              name="functions"
+              options={functions}
+              start={start.plan}
+            />
             <Choices legend="How many days?" name="days" options={dayOptions} start={start.plan} />
             <Choices legend="Photos" name="photos" options={photoOptions} start={start.plan} />
             <Choices

@@ -5,14 +5,12 @@ import { joinNames, site } from "./site.js";
 // studio normally does for a wedding, changes anything and adds a budget. There
 // are no prices on the site: the studio replies with a quote. `eventType` must
 // be one of eventTypes in services.js.
+// Haldi, mehndi and sangeet are part of the wedding, not functions of their own.
 export const functions = [
   { id: "roka", label: "Roka / Engagement", eventType: "Roka / Small Function" },
-  { id: "haldi", label: "Haldi", eventType: "Haldi / Mehndi" },
-  { id: "mehndi", label: "Mehndi", eventType: "Haldi / Mehndi" },
-  { id: "sangeet", label: "Sangeet", eventType: "Haldi / Mehndi" },
+  { id: "pre-wedding", label: "Pre-wedding", eventType: "Pre-Wedding" },
   { id: "wedding", label: "Wedding", eventType: "Wedding" },
   { id: "reception", label: "Reception", eventType: "Wedding" },
-  { id: "pre-wedding", label: "Pre-wedding", eventType: "Pre-Wedding" },
   { id: "birthday", label: "Birthday / Party", eventType: "Birthday / Party" },
 ];
 
@@ -86,12 +84,13 @@ const formatDate = (value) =>
 
 // The plan as labelled lines, for the summary on the page and for messages.
 export function planLines(plan) {
+  const wedding = plan.functions.includes("wedding");
   const names = (group) => {
-    const labels = pick(group, plan).map(({ id, label }) =>
-      id === "complete" && plan.functions.includes("wedding")
-        ? "Complete wedding video (3–4 hours)"
-        : label
-    );
+    const labels = pick(group, plan).map(({ id, label }) => {
+      if (id === "wedding") return "Wedding (haldi, mehndi, sangeet)";
+      if (id === "complete" && wedding) return "Complete wedding video (3–4 hours)";
+      return label;
+    });
     return labels.length > 1 ? joinNames(labels) : labels[0];
   };
   return [

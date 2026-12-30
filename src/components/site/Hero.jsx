@@ -1,8 +1,7 @@
 import React from "react";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import Photo from "@/components/site/Photo";
-import { photos } from "@/data/photos";
+import HeroSlider from "@/components/site/HeroSlider";
 import { services } from "@/data/services";
 import { site } from "@/data/site";
 
@@ -13,19 +12,11 @@ export default function Hero() {
       data-testid="hero-section"
       className="on-dark relative min-h-[100svh] flex items-end lg:items-center overflow-hidden bg-[var(--gf-bg)] text-[var(--gf-text)]"
     >
-      <div className="absolute inset-x-0 top-0 h-[68%] lg:h-full lg:left-[38%]">
-        <Photo
-          photo={photos.wedding}
-          crop="responsive"
-          sizes="125vw"
-          eager
-          className="w-full h-full object-cover"
-          data-testid="hero-image"
-        />
+      <HeroSlider>
         {/* Keeps the navbar readable, then blends the photo into the text side */}
         <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-black/80 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/70 to-transparent lg:bg-gradient-to-r lg:via-[#0d0d0d]/20" />
-      </div>
+      </HeroSlider>
 
       <div className="relative w-full max-w-[1440px] mx-auto px-6 md:px-12 pt-[36svh] pb-28 lg:pt-32 lg:pb-20">
         <div className="max-w-2xl">
