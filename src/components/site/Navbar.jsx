@@ -8,6 +8,7 @@ const links = [
   { label: "Films", to: "/#films" },
   { label: "About", to: "/#about" },
   { label: "Pricing", to: "/#pricing" },
+  { label: "Planner", to: "/#planner" },
   { label: "Contact", to: "#contact" },
 ];
 
@@ -86,13 +87,13 @@ export default function Navbar({ solid = false }) {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden lg:flex items-center gap-9">
+        <nav aria-label="Main" className="hidden lg:flex items-center gap-5 xl:gap-9">
           {links.map((l) => (
             <Link
               key={l.label}
               to={l.to}
               data-testid={`nav-${l.label.toLowerCase()}`}
-              className="py-2 text-xs font-normal uppercase tracking-[0.18em] text-[var(--gf-text)] hover:text-[var(--gf-accent-text)] transition-colors"
+              className="py-2 text-xs font-normal uppercase tracking-[0.12em] xl:tracking-[0.18em] text-[var(--gf-text)] hover:text-[var(--gf-accent-text)] transition-colors"
             >
               {l.label}
             </Link>
@@ -104,7 +105,7 @@ export default function Navbar({ solid = false }) {
           <Link
             to="#contact"
             data-testid="nav-book-cta"
-            className="gf-btn-primary"
+            className="gf-btn-primary whitespace-nowrap"
             style={{ padding: "0.75rem 1.5rem" }}
           >
             Book a Shoot

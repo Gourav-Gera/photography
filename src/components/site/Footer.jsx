@@ -9,6 +9,7 @@ const explore = [
   { label: "Films", to: "/#films" },
   { label: "About", to: "/#about" },
   { label: "Pricing", to: "/#pricing" },
+  { label: "Planner", to: "/#planner" },
   { label: "FAQ", to: "/#faq" },
   { label: "Contact", to: "#contact" },
 ];

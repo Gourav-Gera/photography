@@ -177,6 +177,14 @@ function ServicePage({ service }) {
               className="text-[var(--gf-accent-text)] font-normal underline underline-offset-4"
             >
               See our photo, video and album prices
+            </Link>{" "}
+            or{" "}
+            <Link
+              to="/#planner"
+              data-testid="service-planner-link"
+              className="text-[var(--gf-accent-text)] font-normal underline underline-offset-4"
+            >
+              plan your functions
             </Link>
           </p>
           <p className="mt-3 text-[var(--gf-text-soft)]">

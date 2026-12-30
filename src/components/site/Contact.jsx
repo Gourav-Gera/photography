@@ -26,7 +26,8 @@ const emptyForm = (eventType) => ({
   website: "",
 });
 
-export default function Contact({ defaultEventType = eventTypes[0] }) {
+// `plan` holds form values from the price planner on the home page.
+export default function Contact({ defaultEventType = eventTypes[0], plan = null }) {
   const [form, setForm] = useState(() => emptyForm(defaultEventType));
   const [loading, setLoading] = useState(false);
   const [today, setToday] = useState();
@@ -40,6 +41,24 @@ export default function Contact({ defaultEventType = eventTypes[0] }) {
     setForm((f) => ({ ...f, ...typed }));
     setToday(todayInIndia());
   }, []);
+
+  // A new plan replaces the previous one, and keeps anything the visitor typed
+  const lastPlan = useRef("");
+  useEffect(() => {
+    if (!plan) return;
+    const previous = lastPlan.current;
+    lastPlan.current = plan.message;
+    setForm((f) => {
+      const typed = (previous ? f.message.replace(previous, "") : f.message).trim();
+      return {
+        ...f,
+        event_type: plan.event_type,
+        event_date: plan.event_date || f.event_date,
+        message: typed ? `${plan.message}\n\n${typed}` : plan.message,
+      };
+    });
+    toast.success("Your plan is in the form. Add your name and phone to send it.");
+  }, [plan]);
 
   // Shows our message in the browser's own error bubble next to the field
   useEffect(() => {
@@ -204,7 +223,7 @@ export default function Contact({ defaultEventType = eventTypes[0] }) {
                 name="message"
                 value={form.message}
                 onChange={handleChange}
-                rows={4}
+                rows={plan ? 7 : 4}
                 maxLength={2000}
                 className="gf-input resize-none"
                 placeholder="City and venue, number of days, photos, video or album..."

@@ -137,7 +137,7 @@ export const services = [
     title: "Destination Weddings",
     eventType: "Destination Wedding",
     short: "We travel with your story.",
-    desc: "Delhi, Rajasthan,Himachal, Punjab or farther: we travel with your story. One team for every function of a multi-day wedding.",
+    desc: "Delhi, Rajasthan, Himachal, Punjab or farther: we travel with your story. One team for every function of a multi-day wedding.",
     covers: ["Multi-day coverage", "Photo and film crew", "Drone coverage", "Welcome and sangeet nights", "Couple portraits on location", "Albums and feature film"],
     tips: [
       "Book the team as soon as the venue is fixed, because travel and stay need to be arranged too.",
@@ -146,7 +146,7 @@ export const services = [
     ],
     images: [photos.rishikesh, photos.preWedding, photos.wedding],
     seoTitle: "Destination Wedding Photographer, Kurukshetra",
-    seoDesc: "Destination wedding photography and video by Gera Films, Ladwa. One team for multi-day weddings in Delhi, Rajasthan,Himachal, Punjab and beyond.",
+    seoDesc: "Destination wedding photography and video by Gera Films, Ladwa. One team for multi-day weddings in Delhi, Rajasthan, Himachal, Punjab and beyond.",
   },
 ];
 
