@@ -38,7 +38,7 @@ test("chooses the event type that describes the plan best", () => {
   assert.equal(eventType({ place: OTHER_PLACE }), "Destination Wedding");
   assert.equal(eventType({ functions: ["birthday"], place: "Delhi" }), "Birthday / Party");
   assert.equal(eventType({ ...nothing, video: ["reels"] }), "Reels Shoot");
-  assert.equal(eventType({ ...nothing, extras: ["makeup"] }), "Bridal Makeup / Parlour");
+  assert.equal(eventType({ ...nothing, extras: ["bridal"] }), "Wedding");
   assert.equal(eventType({ ...nothing, photos: ["candid"] }), "Other");
   for (const type of ["Destination Wedding", "Other"]) assert.ok(eventTypes.includes(type));
 });

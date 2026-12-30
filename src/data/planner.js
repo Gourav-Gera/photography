@@ -34,7 +34,7 @@ export const videoOptions = [
 export const extras = [
   { id: "album", label: "Printed album" },
   { id: "usb", label: "USB copy" },
-  { id: "makeup", label: "Bridal make-up", eventType: "Bridal Makeup / Parlour" },
+  { id: "bridal", label: "Bridal shoot", eventType: "Wedding" },
 ];
 
 export const OTHER_PLACE = "Another place";
