@@ -30,11 +30,11 @@ export default function Footer() {
           <Link to="/" className="inline-flex items-baseline gap-2 font-display text-3xl">
             Gera <span className="italic text-[var(--gf-accent)]">Films</span>
           </Link>
-          <p className="mt-5 text-[var(--gf-text-soft)] max-w-sm leading-relaxed">
+          {/* <p className="mt-5 text-[var(--gf-text-soft)] max-w-sm leading-relaxed">
             {site.name}, also known as {site.alsoKnownAs}, is a wedding
             photography, films, reels and bridal make-up studio in Ladwa,
             Kurukshetra. Shooting love stories since {site.founded}.
-          </p>
+          </p> */}
           <div className="flex items-center gap-3 mt-6">
             <a
               href={site.instagram}
