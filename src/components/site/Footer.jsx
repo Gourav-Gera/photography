@@ -59,7 +59,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* <nav aria-label="Services" className="md:col-span-4 lg:col-span-3">
+        <nav aria-label="Services" className="md:col-span-4 lg:col-span-3">
           <h2 className={heading}>Services</h2>
           <ul className="mt-4 space-y-1">
             {services.map((s) => (
@@ -70,7 +70,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </nav> */}
+        </nav>
 
         <nav aria-label="Explore" className="md:col-span-3 lg:col-span-2">
           <h2 className={heading}>Explore</h2>
@@ -89,7 +89,7 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <div className="col-span-2 md:col-span-5 lg:col-span-4">
+        {/* <div className="col-span-2 md:col-span-5 lg:col-span-4">
           <h2 className={heading}>Studio</h2>
           <address className="mt-4 space-y-2 not-italic">
             <a href={`tel:${site.phone}`} className={`${link} !flex items-start gap-3`}>
@@ -107,7 +107,7 @@ export default function Footer() {
               <MapPin size={14} className="mt-1 flex-shrink-0" /> {fullAddress}
             </a>
           </address>
-        </div>
+        </div> */}
       </div>
 
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 mt-14">
