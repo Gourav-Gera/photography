@@ -27,14 +27,14 @@ export default function Footer() {
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-12 gap-10 md:gap-12">
         <div className="col-span-2 md:col-span-12 lg:col-span-3">
-          <Link to="/" className="inline-flex items-baseline gap-2 font-display text-3xl">
+          {/* <Link to="/" className="inline-flex items-baseline gap-2 font-display text-3xl">
             Gera <span className="italic text-[var(--gf-accent)]">Films</span>
-          </Link>
-          {/* <p className="mt-5 text-[var(--gf-text-soft)] max-w-sm leading-relaxed">
+          </Link> */}
+          <p className="mt-5 text-[var(--gf-text-soft)] max-w-sm leading-relaxed">
             {site.name}, also known as {site.alsoKnownAs}, is a wedding
             photography, films, reels and bridal make-up studio in Ladwa,
             Kurukshetra. Shooting love stories since {site.founded}.
-          </p> */}
+          </p>
           <div className="flex items-center gap-3 mt-6">
             <a
               href={site.instagram}
