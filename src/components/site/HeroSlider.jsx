@@ -64,7 +64,7 @@ export default function HeroSlider({ children }) {
         </div>
         {children}
       </div>
-
+{/* 
       <div
         role="group"
         aria-label="Photo slideshow"
@@ -99,7 +99,7 @@ export default function HeroSlider({ children }) {
         >
           {playing ? <Pause size={14} /> : <Play size={14} />}
         </button>
-      </div>
+      </div> */}
     </>
   );
 }
