@@ -27,9 +27,9 @@ export default function Footer() {
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 grid grid-cols-2 md:grid-cols-12 gap-10 md:gap-12">
         <div className="col-span-2 md:col-span-12 lg:col-span-3">
-          {/* <Link to="/" className="inline-flex items-baseline gap-2 font-display text-3xl">
+          <Link to="/" className="inline-flex items-baseline gap-2 font-display text-3xl">
             Gera <span className="italic text-[var(--gf-accent)]">Films</span>
-          </Link> */}
+          </Link>
           <p className="mt-5 text-[var(--gf-text-soft)] max-w-sm leading-relaxed">
             {site.name}, also known as {site.alsoKnownAs}, is a wedding
             photography, films, reels and bridal make-up studio in Ladwa,
@@ -59,7 +59,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <nav aria-label="Services" className="md:col-span-4 lg:col-span-3">
+        {/* <nav aria-label="Services" className="md:col-span-4 lg:col-span-3">
           <h2 className={heading}>Services</h2>
           <ul className="mt-4 space-y-1">
             {services.map((s) => (
@@ -70,7 +70,7 @@ export default function Footer() {
               </li>
             ))}
           </ul>
-        </nav>
+        </nav> */}
 
         <nav aria-label="Explore" className="md:col-span-3 lg:col-span-2">
           <h2 className={heading}>Explore</h2>
