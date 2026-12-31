@@ -8,6 +8,8 @@
     --gf-bg: #fdfbf7;
     --gf-surface: #f5f2eb;
     --gf-text: #2c2a29;
+    /* Fill of the main button: a shade deeper than the text colour */
+    --gf-btn: #171514;
     --gf-text-soft: #595553;
     --gf-accent: #c88775;
     --gf-accent-hover: #b57b67;
@@ -25,6 +27,7 @@
     --gf-bg: #0d0d0d;
     --gf-surface: #161616;
     --gf-text: #f5f0eb;
+    --gf-btn: #e4d2c1;
     --gf-text-soft: #b8b3af;
     --gf-accent: #c88775;
     --gf-accent-hover: #b57b67;
@@ -258,14 +261,14 @@ html {
     justify-content: center;
     gap: 0.5rem;
     padding: 1rem 2rem;
-    background: var(--gf-text);
+    background: var(--gf-btn);
     color: var(--gf-bg);
     font-family: "Outfit", sans-serif;
     font-size: 0.75rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
     transition: background 0.3s ease;
-    border: 1px solid var(--gf-text);
+    border: 1px solid var(--gf-btn);
     cursor: pointer;
 }
 
