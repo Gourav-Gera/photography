@@ -43,7 +43,27 @@ export default function HeroSlider({ children }) {
 
   return (
     <>
-      
+      <div className="absolute inset-x-0 top-0 h-[68%] lg:h-full lg:left-[38%] overflow-hidden">
+        <div ref={photosRef} data-testid="hero-slides">
+          {slides.slice(0, mounted).map((photo, i) => (
+            <div
+              key={photo.src}
+              aria-hidden={i !== current}
+              className={`gf-slide ${i === current ? "gf-slide-on" : ""} ${started ? "gf-slide-zoom" : ""}`}
+            >
+              <Photo
+                photo={photo}
+                crop="responsive"
+                sizes="125vw"
+                eager={i === 0}
+                className="w-full h-full object-cover"
+                data-testid={i === 0 ? "hero-image" : undefined}
+              />
+            </div>
+          ))}
+        </div>
+        {children}
+      </div>
 
       <div
         role="group"
